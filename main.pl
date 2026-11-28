@@ -10,7 +10,7 @@ require 'generated/ez-code.pl';
 my @args = ();
 my $libhdr = 1;
 my $autorun = 0;
-my $outlang = 's';
+my $outlang = '';
 for my $a (@ARGV) {
     if ($a =~ /\-(js|pl|php|py|ast)/) {
         $outlang = $1;
