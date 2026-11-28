@@ -6,11 +6,15 @@ fi
 files=("funclib" "ez2ast" "ast2out")
 
 comment="#"
+cmn_end=""
 if [ $lang = "js" ]; then
     comment="//"
+elif [ $lang = "php" ]; then
+    comment="<?php /*";
+    cmn_end="*/ ?>";
 fi
 
-result="${comment}generated file, don't edit directly"
+result="${comment}generated file, don't edit directly${cmn_end}"
 
 libs="-lib"
 

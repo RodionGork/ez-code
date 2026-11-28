@@ -65,7 +65,7 @@ def flib = {
         ['slice', '', 'array_slice'],
         ['shift', '', 'array_shift'],
         ['sort', 'function ipsort($a){$res=$a;sort($res);return $res;}', 'ipsort'],
-        ['split', 'function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim);}', ''],
+        ['split', 'function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}', ''],
         ['subst', 'function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}', ''],
         ['unshift', '', 'array_unshift'],
         ['writeln', 'function writeln(...$args){echo implode("", $args)."\n";}', '']

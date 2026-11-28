@@ -123,6 +123,7 @@ fn p_block(res) {
     p_space();
     if (!eq(adv(), '}'))
         err('expected "}" to end block (started around line ' . startline . ')');
+    ret res;
 }
 
 fn p_call(fname) {
@@ -171,9 +172,9 @@ fn p_cond(kw, prev) {
         p_space();
     }
     if (eq(peek(), '{')) {
-        p_block(res);
+        res = p_block(res);
     } else {
-        push(res, [stmt()]);
+        push(res, [stmt([])]);
     }
     ret res;
 }
@@ -215,7 +216,7 @@ fn p_defn() {
     if (!eq(adv(), '{'))
         err('expected "{" to start func body');
     def res = ['defn', name, args];
-    p_block(res);
+    res = p_block(res);
     ret res;
 }
 
