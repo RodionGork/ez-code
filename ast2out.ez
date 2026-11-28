@@ -79,7 +79,7 @@ fn calc_globals(fnst) {
         vars{a[1]} = -1;
     vars = calc_vars(fnst[3], vars);
     def glo = [];
-    for (name : keys(vars))
+    for (name : sort(keys(vars)))
         if (vars{name} > 0)
             push(glo, name);
     ret glo;
@@ -95,11 +95,10 @@ fn calc_vars(arr, vars) {
     } elsif (eq(arr[0], 'def')) {
         def name = (eq(arr[1][0], 'var')) ? arr[1][1] : arr[1][1][1];
         vars{name} = -1;
-    } else {
-        for (x : arr)
-            if (isarray(x))
-                vars = calc_vars(x, vars);
     }
+    for (x : arr)
+        if (isarray(x))
+            vars = calc_vars(x, vars);
     ret vars;
 }
 

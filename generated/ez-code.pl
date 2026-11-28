@@ -515,7 +515,7 @@ sub calc_globals{ my ($fnst)= @_;
   }
   $vars=calc_vars($$fnst[3],$vars);
   my $glo=[];
-  for my $name (@{hkeys($vars)}){
+  for my $name (@{asort(hkeys($vars))}){
     if($$vars{$name}>0){
       apush($glo,$name);
     }
@@ -536,11 +536,9 @@ sub calc_vars{ my ($arr,$vars)= @_;
     my $name=(streq($$arr[1][0],'var'))?$$arr[1][1]:$$arr[1][1][1];
     $$vars{$name}=-1;
   }
-  else{
-    for my $x (@{$arr}){
-      if(isarray($x)){
-        $vars=calc_vars($x,$vars);
-      }
+  for my $x (@{$arr}){
+    if(isarray($x)){
+      $vars=calc_vars($x,$vars);
     }
   }
   return $vars;
