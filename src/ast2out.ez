@@ -40,7 +40,7 @@ def specific = {
         'hash_arrow': ':',
         'fn_def': 'def',
         'elsif': 'elif',
-        'header': "import math;import os;import sys;import re\n"
+        'header': "import math;import os;import sys;import re;import json\n"
     }
 };
 
@@ -59,7 +59,7 @@ fn array_to_str(expr) {
 fn asgn_to_str(expr) {
     def op = expr[2];
     if (eq(op, '.='))
-        op = getwdef(spc, 'concat_op', '.') . '='; 
+        op = getwdef(spc, 'concat_op', '.') . '=';
     ret expr_to_str(expr[1]) . op . expr_to_str(expr[3]);
 }
 

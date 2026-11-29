@@ -27,12 +27,12 @@ result="$hashbang${comment}generated file, don't edit directly${cmn_end}"
 libs="-lib"
 
 for f in "${files[@]}"; do
-    grep -q $'\t' $f.ez
+    grep -q $'\t' src/$f.ez
     if [ "$?" = "0" ]; then
         echo "$f: tabs detected"
         exit 2
     fi
-    output=$(./ez-code.pl $f.ez -$lang $libs)
+    output=$(./ez-code.pl src/$f.ez -$lang $libs)
     if [ "$?" != "0" ]; then
         echo "$f: $output"
         exit 1

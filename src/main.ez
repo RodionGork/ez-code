@@ -26,11 +26,15 @@ fn main(allargs, defaultlang) {
         halt(1, 'source file opening failed');
     outfile = len(args) > 1 ? args[1] : '';
     def ast = to_ast(code);
-    if (eq(outlang, 'ast'))
-        ret to_json(ast, 1);
+    if (eq(outlang, 'ast')) {
+        writeln(tojson(ast, 2));
+        ret '';
+    }
     if (eq(outlang, '') && !eq(outfile, ''))
-        outlang = subst('.*\.', '', outfile);
-    def result = ast_to_str(ast, eq(outlang, '') ? defaultlang : outlang, 2, run ? 0 : libhdr);
+        outlang = subst(outfile, '.*\.', '');
+    if (eq(outlang, ''))
+        outlang = defaultlang
+    def result = ast_to_str(ast, outlang, 2, run ? (eq(outlang,'py')?1:0) : libhdr);
     if (run)
         autorun(result);
     if (!eq(outfile, ''))
