@@ -19,7 +19,7 @@ for f in tests/*.ez; do
   else
     expect=$(cat "${f%.*}.txt")
   fi
-  actual=$(./main.pl $f -$lang | $cmdrun)
+  actual=$(./ez-code.pl $f -$lang | $cmdrun)
   if [ "$expect" != "$actual" ]; then
     echo -n "[FAIL]"
   else

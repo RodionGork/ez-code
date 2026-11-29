@@ -3,7 +3,14 @@ if [ "$lang" = "" ]; then
     lang="pl"
 fi
 
-files=("funclib" "ez2ast" "ast2out")
+cmdpl="perl"
+cmdjs="node"
+cmdphp="php"
+cmdpy="python3"
+cmdrun="cmd$lang"
+cmdrun=${!cmdrun}
+
+files=("funclib" "ez2ast" "ast2out" "main")
 
 comment="#"
 cmn_end=""
@@ -14,7 +21,8 @@ elif [ $lang = "php" ]; then
     cmn_end="*/ ?>";
 fi
 
-result="${comment}generated file, don't edit directly${cmn_end}"
+hashbang="#!/usr/bin/env $cmdrun"$'\n'
+result="$hashbang${comment}generated file, don't edit directly${cmn_end}"
 
 libs="-lib"
 
@@ -24,7 +32,7 @@ for f in "${files[@]}"; do
         echo "$f: tabs detected"
         exit 2
     fi
-    output=$(./main.pl $f.ez -$lang $libs)
+    output=$(./ez-code.pl $f.ez -$lang $libs)
     if [ "$?" != "0" ]; then
         echo "$f: $output"
         exit 1
@@ -33,9 +41,6 @@ for f in "${files[@]}"; do
     libs="-bare"
 done
 
-outname="ez-code"
-if [ $lang = "py" ]; then
-    outname="ez_code";
-fi
-
-echo "$result" > generated/$outname.$lang
+stub=$(cat stubs/main.$lang)
+result=$result$'\n'$stub
+echo "$result" > ez-code.$lang

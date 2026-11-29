@@ -1,3 +1,4 @@
+#!/usr/bin/env perl
 #generated file, don't edit directly
 use v5.16;use warnings;
 sub callname{(\&{$_[0]})->(@{$_[1]});}
@@ -826,4 +827,71 @@ sub ast_to_str{ my ($ast,$lang,$ind,$libhdr)= @_;
     }
   }
   return $prefix . $code;
+}
+my $outfile='';
+sub main{ my ($allargs,$defaultlang)= @_;
+  my $args=[];
+  my $libhdr=1;
+  my $run=0;
+  my $outlang='';
+  for my $a (@{$allargs}){
+    if(streq(substr($a,0,1),'-')){
+      $a=substr($a,1);
+      if(match($a,'js|pl|php|py|ast')){
+        $outlang=$a;
+      }
+      elsif(streq($a,'bare')){
+        $libhdr=0;
+      }
+      elsif(streq($a,'lib')){
+        $libhdr=2;
+      }
+      elsif(streq($a,'run')){
+        $run=1;
+      }
+    }
+    else{
+      apush($args,$a);
+    }
+  }
+  if(len($args)==0){
+    halt(1,'Usage: ez-code <source> [output] [-pl|-js|-php|-py|-ast] [-bare|-lib|-run]');
+  }
+  my $code=callname('readinput',[$$args[0]]);
+  if(streq($code,'')){
+    halt(1,'source file opening failed');
+  }
+  $outfile=len($args)>1?$$args[1]:'';
+  my $ast=to_ast($code);
+  if(streq($outlang,'ast')){
+    return to_json($ast,1);
+  }
+  if(streq($outlang,'')&&!streq($outfile,'')){
+    $outlang=subst('.*\.','',$outfile);
+  }
+  my $result=ast_to_str($ast,streq($outlang,'')?$defaultlang:$outlang,2,$run?0:$libhdr);
+  if($run){
+    autorun($result);
+  }
+  if(!streq($outfile,'')){
+    return $result;
+  }
+  writeln($result);
+  return '';
+}
+sub readinput {
+    open(my $f, '<', $_[0]) or return '';
+    undef $/;
+    <$f>;
+}
+sub autorun {
+    eval($_[0]);
+    exit(0) unless $@;
+    say "Error: $@";
+    exit(1);
+}
+my $res = main(\@ARGV, 'pl');
+if ($res) {
+    open(my $f, '>', $outfile) or die 'failed to open output file';
+    print $f $res;
 }
