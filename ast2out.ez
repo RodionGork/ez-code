@@ -92,7 +92,7 @@ fn calc_vars(arr, vars) {
         def name = arr[1];
         if (!haskey(name, vars))
             vars{name} = 1;
-    } elsif (eq(arr[0], 'def')) {
+    } elsif (eq(arr[0], 'def') || eq(arr[0], 'for')) {
         def name = (eq(arr[1][0], 'var')) ? arr[1][1] : arr[1][1][1];
         vars{name} = -1;
     }
@@ -126,8 +126,6 @@ fn call_to_str(expr) {
 }
 
 fn cond_to_str(st, depth) {
-    if (!eq(st[len(st)-1], 'blk'))
-        push(st, 'blk');
     def expr = st[0];
     if (eq(expr, 'for'))
         expr = for_head_to_str(var_to_str(st[1]), expr_to_str(st[2]));

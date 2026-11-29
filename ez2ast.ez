@@ -175,6 +175,7 @@ fn p_cond(kw, prev) {
         res = p_block(res);
     } else {
         push(res, [stmt([])]);
+        push(res, 'blk');
     }
     ret res;
 }
@@ -410,6 +411,10 @@ fn stlist() {
     def res = [];
     while (1) {
         p_space();
+        if (eq(peek(), ";")) {
+            adv();
+            cont;
+        }
         if (eq(peek(), "\0") || eq(peek(), '}'))
             break;
         def st = stmt(res);

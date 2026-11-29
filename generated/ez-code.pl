@@ -205,6 +205,7 @@ sub p_cond{ my ($kw,$prev)= @_;
   }
   else{
     apush($res,[stmt([])]);
+    apush($res,'blk');
   }
   return $res;
 }
@@ -453,6 +454,10 @@ sub stlist{
   my $res=[];
   while(1){
     p_space();
+    if(streq(peek(),";")){
+      adv();
+      next;
+    }
     if(streq(peek(),"\0")||streq(peek(),'}')){
       last;
     }
@@ -531,7 +536,7 @@ sub calc_vars{ my ($arr,$vars)= @_;
       $$vars{$name}=1;
     }
   }
-  elsif(streq($$arr[0],'def')){
+  elsif(streq($$arr[0],'def')||streq($$arr[0],'for')){
     my $name=(streq($$arr[1][0],'var'))?$$arr[1][1]:$$arr[1][1][1];
     $$vars{$name}=-1;
   }
@@ -568,9 +573,6 @@ sub call_to_str{ my ($expr)= @_;
   return $res . ')';
 }
 sub cond_to_str{ my ($st,$depth)= @_;
-  if(!streq($$st[len($st)-1],'blk')){
-    apush($st,'blk');
-  }
   my $expr=$$st[0];
   if(streq($expr,'for')){
     $expr=for_head_to_str(var_to_str($$st[1]),expr_to_str($$st[2]));
