@@ -98,7 +98,7 @@ flib{'py'} = [
     ['slice', 'def slice(a,s,e):return a[s:e+1]', ''],
     ['shift', 'def shift(a):return a.pop(0)', ''],
     ['sort', '', 'sorted'],
-    ['split', 'def split(r,a,lim=1):return re.split(r,a,lim-1)', ''],
+    ['split', 'def split(r,a,lim=1):return list(a) if r=="" else re.split(r,a,lim-1)', ''],
     ['ss', 'def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]', ''],
     ['subst', 'def subst(a,r,s):return re.sub(r,s,a)', ''],
     ['unshift', 'def unshift(a,x):a.insert(0,x)', ''],

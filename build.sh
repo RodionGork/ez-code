@@ -33,4 +33,9 @@ for f in "${files[@]}"; do
     libs="-bare"
 done
 
-echo "$result" > generated/ez-code.$lang
+outname="ez-code"
+if [ $lang = "py" ]; then
+    outname="ez_code";
+fi
+
+echo "$result" > generated/$outname.$lang

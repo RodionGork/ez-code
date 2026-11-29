@@ -180,7 +180,7 @@ fn p_cond(kw, prev) {
     ret res;
 }
 
-fn p_def() {
+fn p_def(kw, prev) {
     p_space();
     def v = p_var(p_word());
     p_space();
@@ -189,7 +189,7 @@ fn p_def() {
     ret ['def', v];
 }
 
-fn p_defn() {
+fn p_defn(kw, prev) {
     p_space();
     def name = p_word();
     p_space();
@@ -272,7 +272,7 @@ fn p_ex_sum() {
     ret p_ex_bop('p_ex_mul', '[\+\-\.]', 'adv');
 }
 
-fn p_onekw(w) {
+fn p_onekw(w, prev) {
     def res = ['kw1', w];
     p_space();
     if (eq(w, 'ret') && !eq(peek(), ';'))
