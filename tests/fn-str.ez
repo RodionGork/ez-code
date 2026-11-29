@@ -1,0 +1,11 @@
+def a = 'bla';
+writeln(eq('bla', a) ? 'yes' : 'no', slen(a));
+writeln(match(a, 'l') ? 'ok' : 'no');
+writeln(subst(a, '[la]', 'x'));
+writeln(subst(a, 'x', 'y'));
+writeln(chr(70), ' ', ord("M"));
+writeln(scmp('baa','ba'),scmp('aba','baa'));
+writeln(ss("firtree", 3));
+writeln(ss("blahamuha", 2, 5));
+writeln(ss("abrakadabra", 2, -2));
+writeln(ss("fircone", -4));

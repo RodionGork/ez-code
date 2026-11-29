@@ -14,13 +14,20 @@ function pop(a){return a.pop()}
 function push(a,x){a.push(x)}
 function scmp(a,b){return a.localeCompare(b)}
 function shift(a){return a.shift()}
+function slen(s){return s.length}
 function slice(a,s,e){return a.slice(s,e+1)}
 function sort(a){return [...a].sort()}
 function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}
+function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}
 function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}
 function unshift(a,e){a.unshift(e)}
 function writeln(..._){console.log(_.join(""))}
-let flib={'pl':[['callname', String.raw`sub callname{(\&{$_[0]})->(@{$_[1]});}`,''],['eq','sub streq{$_[0] eq $_[1];}','streq'],['halt','sub halt{say($_[1]);exit($_[0]);}',''],['haskey','sub haskey{defined $_[1]->{$_[0]};}',''],['isarray','sub isarray{ref($_[0]) eq "ARRAY";}',''],['join','sub ajoin{join $_[0], @{$_[1]}}','ajoin'],['keys', String.raw`sub hkeys{my @res = keys(%{$_[0]}); \@res;}`,'hkeys'],['len','sub len{scalar @{$_[0]};}',''],['match','sub match{$_[0] =~ qr/$_[1]/;}',''],['pop','sub apop{pop @{$_[0]};}','apop'],['push','sub apush{push @{$_[0]}, $_[1];}','apush'],['readln','sub readln{print $_[0]if@_;<>;}',''],['scmp','sub scmp{$_[0] cmp $_[1];}',''],['slice', String.raw`sub slice{my @res = @{$_[0]}[$_[1] .. $_[2]];\@res;}`,''],['shift','sub ashift{shift @{$_[0]};}','ashift'],['sort', String.raw`sub asort{my @res = sort @{$_[0]};\@res;}`,'asort'],['split', String.raw`sub asplit{my @res = split($_[0],$_[1],($_[2]//0)); \@res;}`,'asplit'],['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}',''],['unshift','sub aunshift{unshift @{$_[0]}, $_[1];}','aunshift'],['writeln','sub writeln{say(@_);}','']],'js':[['atan2','function atan2(a,b){return Math.atan2(a,b)}',''],['callname','function callname(f,a){return eval(f)(...a);}',''],['chr','','String.fromCharCode'],['eq','function eq(a,b){return a == b}',''],['halt','function halt(c,m){throw new Error(m)}',''],['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}',''],['int','function int(x){return Math.trunc(x)}',''],['isarray','function isarray(a){return Array.isArray(a)}',''],['join','function join(sep,a){return a.join(sep)}',''],['keys','','Object.keys'],['len','function len(a){return a.length}',''],['match','function match(s,r){return s.match(new RegExp(r))!==null}',''],['ord','function ord(s){return s.charCodeAt(0)}',''],['pop','function pop(a){return a.pop()}',''],['push','function push(a,x){a.push(x)}',''],['readln','','prompt'],['scmp','function scmp(a,b){return a.localeCompare(b)}',''],['slice','function slice(a,s,e){return a.slice(s,e+1)}',''],['shift','function shift(a){return a.shift()}',''],['sort','function sort(a){return [...a].sort()}',''],['split','function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}',''],['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}',''],['unshift','function unshift(a,e){a.unshift(e)}',''],['writeln','function writeln(..._){console.log(_.join(""))}','']],'php':[['callname','function callname($f,$a){return call_user_func($f,...$a);}',''],['eq','function eq($a,$b){return $a==$b;}',''],['halt', String.raw`function halt($c,$m){echo "$m\n";exit($c);}`,''],['haskey','','array_key_exists'],['int','','intval'],['isarray','function isarray($a){$f="array_is_list";return is_array($a)&&(function_exists($f)?$f($a):array_key_exists(count($a)-1,$a));}',''],['join','','implode'],['keys','','array_keys'],['len','','count'],['match','function smatch($s,$r){return preg_match("/$r/",$s);}','smatch'],['pop','','array_pop'],['push','','array_push'],['readln','','readline'],['scmp','function scmp($a,$b){return ($a>$b)-($a<$b);}',''],['slice','','array_slice'],['shift','','array_shift'],['sort','function ipsort($a){$res=$a;sort($res);return $res;}','ipsort'],['split','function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim);}',''],['subst','function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}',''],['unshift','','array_unshift'],['writeln', String.raw`function writeln(...$args){echo implode("", $args)."\n";}`,'']],'py':[['atan2','def atan2(a,b): return math.atan2(a,b)',''],['callname','def callname(f,a):return eval(f)(*a)',''],['eq','def eq(a,b):return str(a)==str(b)',''],['halt','def halt(c,m):print(m);sys.exit(c)',''],['haskey','def haskey(k,d):return k in d',''],['isarray','def isarray(a):return isinstance(a,list)',''],['join','def join(s,a):return s.join([str(x) for x in a])',''],['keys','def keys(a):return a.keys()',''],['push','def push(a,x):a.append(x)',''],['match','def match(s,r):return re.search(r,s)',''],['pop','def pop(a):return a.pop()',''],['push','def push(a,x):a.append(x)',''],['readln','','input'],['scmp','def scmp(a,b):return (a>b)-(a<b)',''],['slice','def slice(a,s,e):return a[s:e+1]',''],['shift','def shift(a):return a.pop(0)',''],['sort','','sorted'],['split','def split(r,a,lim=1):return re.split(r,a,lim-1)',''],['subst','def subst(a,r,s):return re.sub(r,s,a)',''],['unshift','def unshift(a,x):a.insert(0,x)',''],['writeln','def writeln(*args): print(*args, sep="")','']],};
+function writelne(..._){process.stderr.write(_.join("")+"\n")}
+let flib={};
+flib['pl']=[['callname', String.raw`sub callname{(\&{$_[0]})->(@{$_[1]});}`,''],['eq','sub streq{$_[0] eq $_[1];}','streq'],['halt','sub halt{say($_[1]);exit($_[0]);}',''],['haskey','sub haskey{defined $_[1]->{$_[0]};}',''],['isarray','sub isarray{ref($_[0]) eq "ARRAY";}',''],['join','sub ajoin{join $_[0], @{$_[1]}}','ajoin'],['keys', String.raw`sub hkeys{my @res = keys(%{$_[0]}); \@res;}`,'hkeys'],['len','sub len{scalar @{$_[0]};}',''],['match','sub match{$_[0] =~ qr/$_[1]/;}',''],['pop','sub apop{pop @{$_[0]};}','apop'],['push','sub apush{push @{$_[0]}, $_[1];}','apush'],['readln','sub readln{print $_[0]if@_;<>;}',''],['scmp','sub scmp{$_[0] cmp $_[1];}',''],['slen','','length'],['slice', String.raw`sub slice{my @res = @{$_[0]}[$_[1] .. $_[2]];\@res;}`,''],['shift','sub ashift{shift @{$_[0]};}','ashift'],['sort', String.raw`sub asort{my @res = sort @{$_[0]};\@res;}`,'asort'],['split', String.raw`sub asplit{my @res = split($_[0],$_[1],($_[2]//0)); \@res;}`,'asplit'],['ss','','substr'],['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}',''],['unshift','sub aunshift{unshift @{$_[0]}, $_[1];}','aunshift'],['writeln','sub writeln{say(@_);}',''],['writelne','sub writelne{say(STDERR @_);}','']];
+flib['js']=[['atan2','function atan2(a,b){return Math.atan2(a,b)}',''],['callname','function callname(f,a){return eval(f)(...a);}',''],['chr','','String.fromCharCode'],['eq','function eq(a,b){return a == b}',''],['halt','function halt(c,m){throw new Error(m)}',''],['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}',''],['int','function int(x){return Math.trunc(x)}',''],['isarray','function isarray(a){return Array.isArray(a)}',''],['join','function join(sep,a){return a.join(sep)}',''],['keys','','Object.keys'],['len','function len(a){return a.length}',''],['match','function match(s,r){return s.match(new RegExp(r))!==null}',''],['ord','function ord(s){return s.charCodeAt(0)}',''],['pop','function pop(a){return a.pop()}',''],['push','function push(a,x){a.push(x)}',''],['readln','','prompt'],['scmp','function scmp(a,b){return a.localeCompare(b)}',''],['slen','function slen(s){return s.length}',''],['slice','function slice(a,s,e){return a.slice(s,e+1)}',''],['shift','function shift(a){return a.shift()}',''],['sort','function sort(a){return [...a].sort()}',''],['split','function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}',''],['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}',''],['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}',''],['unshift','function unshift(a,e){a.unshift(e)}',''],['writeln','function writeln(..._){console.log(_.join(""))}',''],['writelne', String.raw`function writelne(..._){process.stderr.write(_.join("")+"\n")}`,'']];
+flib['php']=[['callname','function callname($f,$a){return call_user_func($f,...$a);}',''],['eq','function eq($a,$b){return $a==$b;}',''],['halt', String.raw`function halt($c,$m){echo "$m\n";exit($c);}`,''],['haskey','','array_key_exists'],['int','','intval'],['isarray','function isarray($a){$f="array_is_list";return is_array($a)&&(function_exists($f)?$f($a):array_key_exists(count($a)-1,$a));}',''],['join','','implode'],['keys','','array_keys'],['len','','count'],['match','function smatch($s,$r){return preg_match("/$r/",$s);}','smatch'],['pop','','array_pop'],['push','','array_push'],['readln','','readline'],['scmp','function scmp($a,$b){return ($a>$b)-($a<$b);}',''],['slen','','strlen'],['slice','','array_slice'],['shift','','array_shift'],['sort','function ipsort($a){$res=$a;sort($res);return $res;}','ipsort'],['split','function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}',''],['ss','','substr'],['subst','function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}',''],['unshift','','array_unshift'],['writeln', String.raw`function writeln(...$args){echo implode("", $args)."\n";}`,''],['writelne', String.raw`function writelne(...$args){fwrite(STDERR, implode("", $args)."\n")."\n";}`,'']];
+flib['py']=[['atan2','def atan2(a,b): return math.atan2(a,b)',''],['callname','def callname(f,a):return eval(f)(*a)',''],['eq','def eq(a,b):return str(a)==str(b)',''],['halt','def halt(c,m):print(m);sys.exit(c)',''],['haskey','def haskey(k,d):return k in d',''],['isarray','def isarray(a):return isinstance(a,list)',''],['join','def join(s,a):return s.join([str(x) for x in a])',''],['keys','def keys(a):return a.keys()',''],['push','def push(a,x):a.append(x)',''],['match','def match(s,r):return re.search(r,s)',''],['pop','def pop(a):return a.pop()',''],['push','def push(a,x):a.append(x)',''],['readln','','input'],['scmp','def scmp(a,b):return (a>b)-(a<b)',''],['slen','','len'],['slice','def slice(a,s,e):return a[s:e+1]',''],['shift','def shift(a):return a.pop(0)',''],['sort','','sorted'],['split','def split(r,a,lim=1):return re.split(r,a,lim-1)',''],['ss','def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]',''],['subst','def subst(a,r,s):return re.sub(r,s,a)',''],['unshift','def unshift(a,x):a.insert(0,x)',''],['writeln','def writeln(*args): print(*args, sep="")',''],['writelne','def writelne(*args): print(*args, sep="", file=sys.stderr)','']];
 function funclib(lang){
   let res={};
   for(let a of flib[lang]){
@@ -146,6 +153,7 @@ function p_block(res){
   if(!eq(adv(),'}')){
     err('expected "}" to end block (started around line '+startline+')');
   }
+  return res;
 }
 function p_call(fname){
   p_space();
@@ -200,10 +208,11 @@ function p_cond(kw,prev){
     p_space();
   }
   if(eq(peek(),'{')){
-    p_block(res);
+    res=p_block(res);
   }
   else{
-    push(res,[stmt()]);
+    push(res,[stmt([])]);
+    push(res,'blk');
   }
   return res;
 }
@@ -249,7 +258,7 @@ function p_defn(){
     err('expected "{" to start func body');
   }
   let res=['defn',name,args];
-  p_block(res);
+  res=p_block(res);
   return res;
 }
 function p_expr(){
@@ -452,6 +461,10 @@ function stlist(){
   let res=[];
   while(1){
     p_space();
+    if(eq(peek(),";")){
+      adv();
+      continue;
+    }
     if(eq(peek(),"\0")||eq(peek(),'}')){
       break;
     }
@@ -478,7 +491,7 @@ function to_ast(code){
 let lib;
 let spc;
 let indent;
-let specific={'pl':{'lang':'pl','var_start':'$','varx_start':'$','hash_idx_quote':'{','var_def':'my','fn_def':'sub','break':'last','cont':'next','header':"use v5.16;use warnings;\n",},'js':{'lang':'js','concat_op':'+','hash_arrow':':','var_def':'let','fn_def':'function','elsif':'else if',},'php':{'lang':'php','var_start':'$','hash_lit_quote':'[','fn_def':'function','elsif':'elseif','header':"<?php\n",},'py':{'lang':'py','concat_op':'+','&&':' and ','||':' or ','!':' not ','hash_arrow':':','fn_def':'def','elsif':'elif','header':"import math;import os;import sys;import re\n",},};
+let specific={'pl':{'lang':'pl','var_start':'$','varx_start':'$','hash_idx_quote':'{','var_def':'my','fn_def':'sub','break':'last','cont':'next','header':"use v5.16;use warnings;\n",},'js':{'lang':'js','concat_op':'+','hash_arrow':':','var_def':'let','fn_def':'function','elsif':'else if',},'php':{'lang':'php','var_start':'$','hash_lit_quote':'[','fn_def':'function','elsif':'elseif','header':"<?php\nif(!defined('STDERR'))define('STDERR',fopen('php://stderr','wb'));\n",},'py':{'lang':'py','concat_op':'+','&&':' and ','||':' or ','!':' not ','hash_arrow':':','fn_def':'def','elsif':'elif','header':"import math;import os;import sys;import re\n",},};
 let kw1map={'cont':'continue','ret':'return',};
 function array_to_str(expr){
   let res=[];
@@ -513,7 +526,7 @@ function calc_globals(fnst){
   }
   vars=calc_vars(fnst[3],vars);
   let glo=[];
-  for(let name of Object.keys(vars)){
+  for(let name of sort(Object.keys(vars))){
     if(vars[name]>0){
       push(glo,name);
     }
@@ -530,15 +543,13 @@ function calc_vars(arr,vars){
       vars[name]=1;
     }
   }
-  else if(eq(arr[0],'def')){
+  else if(eq(arr[0],'def')||eq(arr[0],'for')){
     let name=(eq(arr[1][0],'var'))?arr[1][1]:arr[1][1][1];
     vars[name]=-1;
   }
-  else{
-    for(let x of arr){
-      if(isarray(x)){
-        vars=calc_vars(x,vars);
-      }
+  for(let x of arr){
+    if(isarray(x)){
+      vars=calc_vars(x,vars);
     }
   }
   return vars;
@@ -548,7 +559,7 @@ function call_to_str(expr){
   let definition=getwdef(lib,name,'');
   if(!eq(definition,'')){
     if(!eq(definition[0],'')){
-      definition[2]=1;
+      lib[name][2]=1;
     }
     if(!eq(definition[1],'')){
       name=definition[1];
@@ -569,9 +580,6 @@ function call_to_str(expr){
   return res+')';
 }
 function cond_to_str(st,depth){
-  if(!eq(st[len(st)-1],'blk')){
-    push(st,'blk');
-  }
   let expr=st[0];
   if(eq(expr,'for')){
     expr=for_head_to_str(var_to_str(st[1]),expr_to_str(st[2]));
@@ -666,7 +674,7 @@ function fn_to_str(st,depth){
   }
   else if(!eq(args,'()')){
     let parts=split( String.raw`\n`,block,2);
-    block=parts[0]+' '+spc['var_def']+' '+args+"= \@_;\n"+parts[1];
+    block=parts[0]+' '+spc['var_def']+' '+args+'= @_;'+"\n"+parts[1];
   }
   return res+block;
 }
@@ -807,9 +815,10 @@ function ast_to_str(ast,lang,ind,libhdr){
   indent=ind;
   spc=specific[lang];
   lib=funclib(lang);
-  let prefix=getwdef(spc,'header','');
+  let prefix='';
   let code=stlist_to_str(ast,0);
   if(libhdr){
+    prefix+=getwdef(spc,'header','');
     for(let fname of sort(Object.keys(lib))){
       let row=lib[fname];
       if(!eq(row[0],'')&&(lib[fname][2]||libhdr>1)){

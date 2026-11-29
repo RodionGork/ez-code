@@ -29,7 +29,7 @@ def specific = {
         'hash_lit_quote': '[',
         'fn_def': 'function',
         'elsif': 'elseif',
-        'header': "<?php\n"
+        'header': "<?php\nif(!defined('STDERR'))define('STDERR',fopen('php://stderr','wb'));\n"
     },
     'py': {
         'lang': 'py',
@@ -202,7 +202,7 @@ fn fn_to_str(st, depth) {
         res .= args;
     elsif (!eq(args, '()')) {
         def parts = split('\n', block, 2);
-        block = parts[0] . ' ' . spc{'var_def'} . ' ' . args . "= \@_;\n" . parts[1];
+        block = parts[0] . ' ' . spc{'var_def'} . ' ' . args . '= @_;'."\n" . parts[1];
     }
     ret res . block; 
 }
