@@ -256,7 +256,7 @@ function p_defn(kw,prev){
     adv();
   }
   p_space();
-  if(!eq(adv(),'{')){
+  if(!eq(peek(),'{')){
     err('expected "{" to start func body');
   }
   let res=['defn',name,args];

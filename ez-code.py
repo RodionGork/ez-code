@@ -201,7 +201,7 @@ def p_defn(kw,prev):
   else:
     adv();
   p_space();
-  if( not eq(adv(),'{')):
+  if( not eq(peek(),'{')):
     err('expected "{" to start func body');
   res=['defn',name,args];
   res=p_block(res);

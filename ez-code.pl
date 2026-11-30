@@ -254,7 +254,7 @@ sub p_defn{ my ($kw,$prev)= @_;
     adv();
   }
   p_space();
-  if(!streq(adv(),'{')){
+  if(!streq(peek(),'{')){
     err('expected "{" to start func body');
   }
   my $res=['defn',$name,$args];
