@@ -1,0 +1,29 @@
+def word = 'ABRACADABRA';
+
+fn onerow(n) {
+    def str = '';
+    while (slen(str) + n < slen(word) + 10)
+        str .= ' ';
+    def i = 0;
+    while (i < n) {
+        str .= ss(word, i, 1);
+        i += 1;
+    }
+    i -= 1;
+    while (i > 0) {
+        i -= 1;
+        str .= ss(word, i, 1);
+    }
+    ret str;
+}
+
+def row = 1;
+while (row <= slen(word)) {
+    writeln(onerow(row));
+    row += 1;
+}
+row -= 1;
+while (row > 0) {
+    writeln(onerow(row));
+    row -= 1;
+}

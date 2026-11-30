@@ -1,3 +1,4 @@
+let transerror = '';
 function translate() {
   let src = editor.getValue();
   let lang = document.getElementById('lang').value;
@@ -5,7 +6,9 @@ function translate() {
     let ast = to_ast(src);
     let out = ast_to_str(ast, lang, 2, 1);
     document.getElementById('output').value = out;
+    transerror = '';
   } catch(error) {
+    transerror = error.message;
     document.getElementById('output').value = error.message;
   }
 }
@@ -16,6 +19,9 @@ function runjs() {
   console.log = myconsole;
   document.getElementById('lang').value = 'js';
   translate();
+  if (transerror) {
+    return;
+  }
   let out = document.getElementById('output');
   let code = out.value;
   out.value = '';
