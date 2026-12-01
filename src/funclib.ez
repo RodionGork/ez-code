@@ -1,6 +1,7 @@
 def flib = {};
 flib{'pl'} = [
     ['callname', 'sub callname{(\&{$_[0]})->(@{$_[1]});}', ''],
+    ['delkey', 'sub delkey{delete($_[0]->{$_[1]});}', ''],
     ['eq', 'sub streq{$_[0] eq $_[1];}', 'streq'],
     ['halt', 'sub halt{say($_[1]);exit($_[0]);}', ''],
     ['haskey', 'sub haskey{defined $_[1]->{$_[0]};}', ''],
@@ -31,6 +32,7 @@ flib{'js'} = [
     ['atan2', 'function atan2(a,b){return Math.atan2(a,b)}', ''],
     ['callname', 'function callname(f,a){return eval(f)(...a);}', ''],
     ['chr', '', 'String.fromCharCode'],
+    ['delkey', 'function delkey(a,k){delete a[k]}', ''],
     ['eq', 'function eq(a,b){return a == b}', ''],
     ['halt', 'function halt(c,m){throw new Error(m)}', ''],
     ['haskey', 'function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}', ''],
@@ -61,6 +63,7 @@ flib{'js'} = [
 ];
 flib{'php'} = [
     ['callname', 'function callname($f,$a){return call_user_func($f,...$a);}', ''],
+    ['delkey', 'function delkey(&$a,$k){unset($a[$k]);}', ''],
     ['eq', 'function eq($a,$b){return $a==$b;}', ''],
     ['halt', 'function halt($c,$m){echo "$m\n";exit($c);}', ''],
     ['haskey', '', 'array_key_exists'],
@@ -91,6 +94,7 @@ flib{'php'} = [
 flib{'py'} = [
     ['atan2', 'def atan2(a,b): return math.atan2(a,b)', ''],
     ['callname', 'def callname(f,a):return eval(f)(*a)', ''],
+    ['delkey', 'def delkey(a,k):del a[k]', ''],
     ['eq', 'def eq(a,b):return str(a)==str(b)', ''],
     ['halt', 'def halt(c,m):print(m);sys.exit(c)', ''],
     ['haskey', 'def haskey(k,d):return k in d', ''],

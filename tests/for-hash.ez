@@ -1,3 +1,4 @@
-def a = {"one": 1, "two": 2, "three": 3, "four": 4};
+def a = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5};
+delkey(a, "five");
 for (k : sort(keys(a)))
     writeln(k, " => ", a{k});
