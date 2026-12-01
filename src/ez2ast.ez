@@ -54,6 +54,28 @@ fn fetch_log_op() {
     ret op . op;
 }
 
+fn p_args(msg) {
+    adv();
+    p_space();
+    def args = [];
+    p_space();
+    if (!eq(peek(), ')')) {
+        while (1) {
+            push(args, p_var(p_word()));
+            p_space();
+            def rbr = adv();
+            if (eq(rbr, ')'))
+                break;
+            if (!eq(rbr, ','))
+                err('expected ")" or "," in ' . msg);
+            p_space();
+        }
+    } else {
+        adv();
+    }
+    ret args;
+}
+
 fn p_array() {
     adv();
     p_space();
@@ -182,11 +204,18 @@ fn p_cond(kw, prev) {
 
 fn p_def(kw, prev) {
     p_space();
-    def v = p_var(p_word());
+    def res = ['def'];
+    if (eq(peek(), '('))
+        push(res, p_args('variable list'));
+    else
+        push(res, p_var(p_word()));
     p_space();
-    if (eq(peek(), '='))
-        v = p_asgn(v);
-    ret ['def', v];
+    if (eq(peek(), '=')) {
+        adv();
+        p_space();
+        push(res, p_expr());
+    }
+    ret res;
 }
 
 fn p_defn(kw, prev) {
@@ -195,24 +224,7 @@ fn p_defn(kw, prev) {
     p_space();
     if (!eq(peek(), '('))
         err('expected "(" in function definition');
-    adv();
-    p_space();
-    def args = [];
-    p_space();
-    if (!eq(peek(), ')')) {
-        while (1) {
-            push(args, p_var(p_word()));
-            p_space();
-            def rbr = adv();
-            if (eq(rbr, ')'))
-                break;
-            if (!eq(rbr, ','))
-                err('expected ")" or "," in func arguments');
-            p_space();
-        }
-    } else {
-        adv();
-    }
+    def args = p_args('function arguments');
     p_space();
     if (!eq(peek(), '{'))
         err('expected "{" to start func body');

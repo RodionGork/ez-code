@@ -9,6 +9,7 @@ function int(x){return Math.trunc(x)}
 function isarray(a){return Array.isArray(a)}
 function join(sep,a){return a.join(sep)}
 function len(a){return a.length}
+function lower(a){return a.toLowerCase()}
 function match(s,r){return s.match(new RegExp(r))!==null}
 function ord(s){return s.charCodeAt(0)}
 function pop(a){return a.pop()}
@@ -23,13 +24,14 @@ function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let
 function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}
 function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}
 function unshift(a,e){a.unshift(e)}
+function upper(a){return a.toUpperCase()}
 function writeln(..._){console.log(_.join(""))}
 function writelne(..._){process.stderr.write(_.join("")+"\n")}
 let flib={};
-flib['pl']=[['callname', String.raw`sub callname{(\&{$_[0]})->(@{$_[1]});}`,''],['eq','sub streq{$_[0] eq $_[1];}','streq'],['halt','sub halt{say($_[1]);exit($_[0]);}',''],['haskey','sub haskey{defined $_[1]->{$_[0]};}',''],['isarray','sub isarray{ref($_[0]) eq "ARRAY";}',''],['join','sub ajoin{join $_[0], @{$_[1]}}','ajoin'],['keys', String.raw`sub hkeys{my @res = keys(%{$_[0]}); \@res;}`,'hkeys'],['len','sub len{scalar @{$_[0]};}',''],['match','sub match{$_[0] =~ qr/$_[1]/;}',''],['pop','sub apop{pop @{$_[0]};}','apop'],['push','sub apush{push @{$_[0]}, $_[1];}','apush'],['readln','sub readln{print $_[0]if@_;<>;}',''],['scmp','sub scmp{$_[0] cmp $_[1];}',''],['slen','','length'],['slice', String.raw`sub slice{my @res = @{$_[0]}[$_[1] .. $_[2]];\@res;}`,''],['shift','sub ashift{shift @{$_[0]};}','ashift'],['sort', String.raw`sub asort{my @res = sort @{$_[0]};\@res;}`,'asort'],['split', String.raw`sub asplit{my @res = split($_[0],$_[1],($_[2]//0)); \@res;}`,'asplit'],['ss','','substr'],['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}',''],['tojson','sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}',''],['unshift','sub aunshift{unshift @{$_[0]}, $_[1];}','aunshift'],['writeln','sub writeln{say(@_);}',''],['writelne','sub writelne{say(STDERR @_);}','']];
-flib['js']=[['atan2','function atan2(a,b){return Math.atan2(a,b)}',''],['callname','function callname(f,a){return eval(f)(...a);}',''],['chr','','String.fromCharCode'],['eq','function eq(a,b){return a == b}',''],['halt','function halt(c,m){throw new Error(m)}',''],['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}',''],['int','function int(x){return Math.trunc(x)}',''],['isarray','function isarray(a){return Array.isArray(a)}',''],['join','function join(sep,a){return a.join(sep)}',''],['keys','','Object.keys'],['len','function len(a){return a.length}',''],['match','function match(s,r){return s.match(new RegExp(r))!==null}',''],['ord','function ord(s){return s.charCodeAt(0)}',''],['pop','function pop(a){return a.pop()}',''],['push','function push(a,x){a.push(x)}',''],['readln','','prompt'],['scmp','function scmp(a,b){return a.localeCompare(b)}',''],['slen','function slen(s){return s.length}',''],['slice','function slice(a,s,e){return a.slice(s,e+1)}',''],['shift','function shift(a){return a.shift()}',''],['sort','function sort(a){return [...a].sort()}',''],['split','function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}',''],['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}',''],['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}',''],['tojson','function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}',''],['unshift','function unshift(a,e){a.unshift(e)}',''],['writeln','function writeln(..._){console.log(_.join(""))}',''],['writelne', String.raw`function writelne(..._){process.stderr.write(_.join("")+"\n")}`,'']];
-flib['php']=[['callname','function callname($f,$a){return call_user_func($f,...$a);}',''],['eq','function eq($a,$b){return $a==$b;}',''],['halt', String.raw`function halt($c,$m){echo "$m\n";exit($c);}`,''],['haskey','','array_key_exists'],['int','','intval'],['isarray','function isarray($a){$f="array_is_list";return is_array($a)&&(function_exists($f)?$f($a):array_key_exists(count($a)-1,$a));}',''],['join','','implode'],['keys','','array_keys'],['len','','count'],['match','function smatch($s,$r){return preg_match("/$r/",$s);}','smatch'],['pop','','array_pop'],['push','','array_push'],['readln','','readline'],['scmp','function scmp($a,$b){return ($a>$b)-($a<$b);}',''],['slen','','strlen'],['slice','','array_slice'],['shift','','array_shift'],['sort','function ipsort($a){$res=$a;sort($res);return $res;}','ipsort'],['split','function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}',''],['ss','','substr'],['subst','function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}',''],['tojson','function tojson($v,$f=0){return json_encode($v, $f?JSON_PRETTY_PRINT:0);}',''],['unshift','','array_unshift'],['writeln', String.raw`function writeln(...$args){echo implode("", $args)."\n";}`,''],['writelne', String.raw`function writelne(...$args){fwrite(STDERR, implode("", $args)."\n")."\n";}`,'']];
-flib['py']=[['atan2','def atan2(a,b): return math.atan2(a,b)',''],['callname','def callname(f,a):return eval(f)(*a)',''],['eq','def eq(a,b):return str(a)==str(b)',''],['halt','def halt(c,m):print(m);sys.exit(c)',''],['haskey','def haskey(k,d):return k in d',''],['isarray','def isarray(a):return isinstance(a,list)',''],['join','def join(s,a):return s.join([str(x) for x in a])',''],['keys','def keys(a):return a.keys()',''],['push','def push(a,x):a.append(x)',''],['match','def match(s,r):return re.search(r,s)',''],['pop','def pop(a):return a.pop()',''],['push','def push(a,x):a.append(x)',''],['readln','','input'],['scmp','def scmp(a,b):return (a>b)-(a<b)',''],['slen','','len'],['slice','def slice(a,s,e):return a[s:e+1]',''],['shift','def shift(a):return a.pop(0)',''],['sort','','sorted'],['split','def split(r,a,lim=1):return list(a) if r=="" else re.split(r,a,lim-1)',''],['ss','def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]',''],['subst','def subst(a,r,s):return re.sub(r,s,a)',''],['tojson','def tojson(v,f=0):return json.dumps(v,indent=(None if f==0 else f))',''],['unshift','def unshift(a,x):a.insert(0,x)',''],['writeln','def writeln(*args): print(*args, sep="")',''],['writelne','def writelne(*args): print(*args, sep="", file=sys.stderr)','']];
+flib['pl']=[['callname', String.raw`sub callname{(\&{$_[0]})->(@{$_[1]});}`,''],['eq','sub streq{$_[0] eq $_[1];}','streq'],['halt','sub halt{say($_[1]);exit($_[0]);}',''],['haskey','sub haskey{defined $_[1]->{$_[0]};}',''],['isarray','sub isarray{ref($_[0]) eq "ARRAY";}',''],['join','sub ajoin{join $_[0], @{$_[1]}}','ajoin'],['keys', String.raw`sub hkeys{my @res = keys(%{$_[0]}); \@res;}`,'hkeys'],['len','sub len{scalar @{$_[0]};}',''],['lower','','lc'],['match','sub match{$_[0] =~ qr/$_[1]/;}',''],['pop','sub apop{pop @{$_[0]};}','apop'],['push','sub apush{push @{$_[0]}, $_[1];}','apush'],['readln','sub readln{print $_[0]if@_;<>;}',''],['scmp','sub scmp{$_[0] cmp $_[1];}',''],['slen','','length'],['slice', String.raw`sub slice{my @res = @{$_[0]}[$_[1] .. $_[2]];\@res;}`,''],['shift','sub ashift{shift @{$_[0]};}','ashift'],['sort', String.raw`sub asort{my @res = sort @{$_[0]};\@res;}`,'asort'],['split', String.raw`sub asplit{my @res = split($_[0],$_[1],($_[2]//0)); \@res;}`,'asplit'],['ss','','substr'],['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}',''],['tojson','sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}',''],['unshift','sub aunshift{unshift @{$_[0]}, $_[1];}','aunshift'],['upper','','uc'],['writeln','sub writeln{say(@_);}',''],['writelne','sub writelne{say(STDERR @_);}','']];
+flib['js']=[['atan2','function atan2(a,b){return Math.atan2(a,b)}',''],['callname','function callname(f,a){return eval(f)(...a);}',''],['chr','','String.fromCharCode'],['eq','function eq(a,b){return a == b}',''],['halt','function halt(c,m){throw new Error(m)}',''],['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}',''],['int','function int(x){return Math.trunc(x)}',''],['isarray','function isarray(a){return Array.isArray(a)}',''],['join','function join(sep,a){return a.join(sep)}',''],['keys','','Object.keys'],['len','function len(a){return a.length}',''],['lower','function lower(a){return a.toLowerCase()}',''],['match','function match(s,r){return s.match(new RegExp(r))!==null}',''],['ord','function ord(s){return s.charCodeAt(0)}',''],['pop','function pop(a){return a.pop()}',''],['push','function push(a,x){a.push(x)}',''],['readln','','prompt'],['scmp','function scmp(a,b){return a.localeCompare(b)}',''],['slen','function slen(s){return s.length}',''],['slice','function slice(a,s,e){return a.slice(s,e+1)}',''],['shift','function shift(a){return a.shift()}',''],['sort','function sort(a){return [...a].sort()}',''],['split','function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}',''],['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}',''],['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}',''],['tojson','function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}',''],['unshift','function unshift(a,e){a.unshift(e)}',''],['upper','function upper(a){return a.toUpperCase()}',''],['writeln','function writeln(..._){console.log(_.join(""))}',''],['writelne', String.raw`function writelne(..._){process.stderr.write(_.join("")+"\n")}`,'']];
+flib['php']=[['callname','function callname($f,$a){return call_user_func($f,...$a);}',''],['eq','function eq($a,$b){return $a==$b;}',''],['halt', String.raw`function halt($c,$m){echo "$m\n";exit($c);}`,''],['haskey','','array_key_exists'],['int','','intval'],['isarray','function isarray($a){$f="array_is_list";return is_array($a)&&(function_exists($f)?$f($a):array_key_exists(count($a)-1,$a));}',''],['join','','implode'],['keys','','array_keys'],['len','','count'],['lower','','strtolower'],['match','function smatch($s,$r){return preg_match("/$r/",$s);}','smatch'],['pop','','array_pop'],['push','','array_push'],['readln','','readline'],['scmp','function scmp($a,$b){return ($a>$b)-($a<$b);}',''],['slen','','strlen'],['slice','','array_slice'],['shift','','array_shift'],['sort','function ipsort($a){$res=$a;sort($res);return $res;}','ipsort'],['split','function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}',''],['ss','','substr'],['subst','function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}',''],['tojson','function tojson($v,$f=0){return json_encode($v, $f?JSON_PRETTY_PRINT:0);}',''],['upper','','strtoupper'],['unshift','','array_unshift'],['writeln', String.raw`function writeln(...$args){echo implode("", $args)."\n";}`,''],['writelne', String.raw`function writelne(...$args){fwrite(STDERR, implode("", $args)."\n")."\n";}`,'']];
+flib['py']=[['atan2','def atan2(a,b): return math.atan2(a,b)',''],['callname','def callname(f,a):return eval(f)(*a)',''],['eq','def eq(a,b):return str(a)==str(b)',''],['halt','def halt(c,m):print(m);sys.exit(c)',''],['haskey','def haskey(k,d):return k in d',''],['isarray','def isarray(a):return isinstance(a,list)',''],['join','def join(s,a):return s.join([str(x) for x in a])',''],['keys','def keys(a):return a.keys()',''],['lower','def lower(a):return a.lower()',''],['match','def match(s,r):return re.search(r,s)',''],['pop','def pop(a):return a.pop()',''],['push','def push(a,x):a.append(x)',''],['readln','','input'],['scmp','def scmp(a,b):return (a>b)-(a<b)',''],['slen','','len'],['slice','def slice(a,s,e):return a[s:e+1]',''],['shift','def shift(a):return a.pop(0)',''],['sort','','sorted'],['split','def split(r,a,lim=1):return list(a) if r=="" else re.split(r,a,lim-1)',''],['ss','def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]',''],['subst','def subst(a,r,s):return re.sub(r,s,a)',''],['tojson','def tojson(v,f=0):return json.dumps(v,indent=(None if f==0 else f))',''],['upper','def upper(a):return a.upper()',''],['unshift','def unshift(a,x):a.insert(0,x)',''],['writeln','def writeln(*args): print(*args, sep="")',''],['writelne','def writelne(*args): print(*args, sep="", file=sys.stderr)','']];
 function funclib(lang){
   let res={};
   for(let a of flib[lang]){
@@ -78,6 +80,30 @@ function fetch_log_op(){
     err('unknown logic operator');
   }
   return op+op;
+}
+function p_args(msg){
+  adv();
+  p_space();
+  let args=[];
+  p_space();
+  if(!eq(peek(),')')){
+    while(1){
+      push(args,p_var(p_word()));
+      p_space();
+      let rbr=adv();
+      if(eq(rbr,')')){
+        break;
+      }
+      if(!eq(rbr,',')){
+        err('expected ")" or "," in '+msg);
+      }
+      p_space();
+    }
+  }
+  else{
+    adv();
+  }
+  return args;
 }
 function p_array(){
   adv();
@@ -220,12 +246,20 @@ function p_cond(kw,prev){
 }
 function p_def(kw,prev){
   p_space();
-  let v=p_var(p_word());
+  let res=['def'];
+  if(eq(peek(),'(')){
+    push(res,p_args('variable list'));
+  }
+  else{
+    push(res,p_var(p_word()));
+  }
   p_space();
   if(eq(peek(),'=')){
-    v=p_asgn(v);
+    adv();
+    p_space();
+    push(res,p_expr());
   }
-  return ['def',v];
+  return res;
 }
 function p_defn(kw,prev){
   p_space();
@@ -234,27 +268,7 @@ function p_defn(kw,prev){
   if(!eq(peek(),'(')){
     err('expected "(" in function definition');
   }
-  adv();
-  p_space();
-  let args=[];
-  p_space();
-  if(!eq(peek(),')')){
-    while(1){
-      push(args,p_var(p_word()));
-      p_space();
-      let rbr=adv();
-      if(eq(rbr,')')){
-        break;
-      }
-      if(!eq(rbr,',')){
-        err('expected ")" or "," in func arguments');
-      }
-      p_space();
-    }
-  }
-  else{
-    adv();
-  }
+  let args=p_args('function arguments');
   p_space();
   if(!eq(peek(),'{')){
     err('expected "{" to start func body');
@@ -493,7 +507,7 @@ function to_ast(code){
 let lib;
 let spc;
 let indent;
-let specific={'pl':{'lang':'pl','var_start':'$','varx_start':'$','hash_idx_quote':'{','var_def':'my','fn_def':'sub','break':'last','cont':'next','header':"use v5.16;use warnings;\n",},'js':{'lang':'js','concat_op':'+','hash_arrow':':','var_def':'let','fn_def':'function','elsif':'else if',},'php':{'lang':'php','var_start':'$','hash_lit_quote':'[','fn_def':'function','elsif':'elseif','header':"<?php\nif(!defined('STDERR'))define('STDERR',fopen('php://stderr','wb'));\n",},'py':{'lang':'py','concat_op':'+','&&':' and ','||':' or ','!':' not ','hash_arrow':':','fn_def':'def','elsif':'elif','header':"import math;import os;import sys;import re;import json\n",},};
+let specific={'pl':{'lang':'pl','var_start':'$','varx_start':'$','hash_idx_quote':'{','var_def':'my','var_list':['(',')'],'fn_def':'sub','break':'last','cont':'next','header':"use v5.16;use warnings;\n",},'js':{'lang':'js','concat_op':'+','hash_arrow':':','var_def':'let','var_list':['[',']'],'fn_def':'function','elsif':'else if',},'php':{'lang':'php','var_start':'$','hash_lit_quote':'[','var_list':['list(',')'],'fn_def':'function','elsif':'elseif','header':"<?php\nif(!defined('STDERR'))define('STDERR',fopen('php://stderr','wb'));\n",},'py':{'lang':'py','concat_op':'+','&&':' and ','||':' or ','!':' not ','hash_arrow':':','var_list':['',''],'fn_def':'def','elsif':'elif','header':"import math;import os;import sys;import re;import json\n",},};
 let kw1map={'cont':'continue','ret':'return',};
 function array_to_str(expr){
   let res=[];
@@ -592,7 +606,7 @@ function cond_to_str(st,depth){
   return expr+block_to_str(st[len(st)-2],depth);
 }
 function def_to_str(expr){
-  let noinit=eq(expr[1][0],'var');
+  let noinit=(len(expr)==2);
   let kw=getwdef(spc,'var_def','');
   if(eq(kw,'')){
     if(noinit){
@@ -602,10 +616,22 @@ function def_to_str(expr){
   else{
     kw+=' ';
   }
-  if(noinit){
-    return kw+var_to_str(expr[1]);
+  let init=noinit?'':expr_to_str(expr[2]);
+  if(!isarray(expr[1][0])){
+    kw+=var_to_str(expr[1]);
   }
-  return kw+asgn_to_str(expr[1]);
+  else{
+    let vars=[];
+    for(let a of expr[1]){
+      push(vars,var_to_str(a));
+    }
+    let vlist=spc['var_list'];
+    kw+=vlist[0]+join(',',vars)+vlist[1];
+    if(eq(spc['lang'],'pl')){
+      init='@{'+init+'}';
+    }
+  }
+  return kw+(noinit?'':'='+init);
 }
 function expr_to_str(expr){
   if(!isarray(expr[0])){
@@ -662,7 +688,7 @@ function expr_to_str(expr){
 function fn_to_str(st,depth){
   let args=[];
   for(let a of st[2]){
-    push(args,getwdef(spc,'var_start','')+a[1]);
+    push(args,var_to_str(a));
   }
   let globals=calc_globals(st);
   if(len(globals)>0&&match(spc['lang'],'php|py')){

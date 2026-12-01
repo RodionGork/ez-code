@@ -12,6 +12,11 @@ fi
 cmdrun="cmd$lang"
 cmdrun=${!cmdrun}
 
+ver="pl"
+if [ "$2" != "" ]; then
+  ver=$2
+fi
+
 for f in tests/*.ez; do
   expname="${f%.*}.$lang.txt"
   if [ -f $expname ]; then
@@ -19,7 +24,7 @@ for f in tests/*.ez; do
   else
     expect=$(cat "${f%.*}.txt")
   fi
-  actual=$(./ez-code.pl $f -$lang | $cmdrun)
+  actual=$(./ez-code.$ver $f -$lang | $cmdrun)
   if [ "$expect" != "$actual" ]; then
     echo -n "[FAIL]"
   else

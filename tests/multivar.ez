@@ -1,0 +1,4 @@
+def (a,b,c) = [2,3,5];
+writeln(a, ' ', b, ' ', c);
+def (x, y) = split(' ', 'quasi modo');
+writeln(x, '-', y);

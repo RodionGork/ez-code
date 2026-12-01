@@ -8,6 +8,7 @@ flib{'pl'} = [
     ['join', 'sub ajoin{join $_[0], @{$_[1]}}', 'ajoin'],
     ['keys', 'sub hkeys{my @res = keys(%{$_[0]}); \@res;}', 'hkeys'],
     ['len', 'sub len{scalar @{$_[0]};}', ''],
+    ['lower', '', 'lc'],
     ['match', 'sub match{$_[0] =~ qr/$_[1]/;}', ''],
     ['pop', 'sub apop{pop @{$_[0]};}', 'apop'],
     ['push', 'sub apush{push @{$_[0]}, $_[1];}', 'apush'],
@@ -22,6 +23,7 @@ flib{'pl'} = [
     ['subst', 'sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}', ''],
     ['tojson', 'sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}', ''],
     ['unshift', 'sub aunshift{unshift @{$_[0]}, $_[1];}', 'aunshift'],
+    ['upper', '', 'uc'],
     ['writeln', 'sub writeln{say(@_);}', ''],
     ['writelne', 'sub writelne{say(STDERR @_);}', '']
 ];
@@ -37,6 +39,7 @@ flib{'js'} = [
     ['join', 'function join(sep,a){return a.join(sep)}', ''],
     ['keys', '', 'Object.keys'],
     ['len', 'function len(a){return a.length}', ''],
+    ['lower', 'function lower(a){return a.toLowerCase()}', ''],
     ['match', 'function match(s,r){return s.match(new RegExp(r))!==null}', ''],
     ['ord', 'function ord(s){return s.charCodeAt(0)}', ''],
     ['pop', 'function pop(a){return a.pop()}', ''],
@@ -52,6 +55,7 @@ flib{'js'} = [
     ['subst', 'function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}', ''],
     ['tojson', 'function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}', ''],
     ['unshift', 'function unshift(a,e){a.unshift(e)}', ''],
+    ['upper', 'function upper(a){return a.toUpperCase()}', ''],
     ['writeln', 'function writeln(..._){console.log(_.join(""))}', ''],
     ['writelne', 'function writelne(..._){process.stderr.write(_.join("")+"\n")}', '']
 ];
@@ -65,6 +69,7 @@ flib{'php'} = [
     ['join', '', 'implode'],
     ['keys', '', 'array_keys'],
     ['len', '', 'count'],
+    ['lower', '', 'strtolower'],
     ['match', 'function smatch($s,$r){return preg_match("/$r/",$s);}', 'smatch'],
     ['pop', '', 'array_pop'],
     ['push', '', 'array_push'],
@@ -78,6 +83,7 @@ flib{'php'} = [
     ['ss', '', 'substr'],
     ['subst', 'function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}', ''],
     ['tojson', 'function tojson($v,$f=0){return json_encode($v, $f?JSON_PRETTY_PRINT:0);}', ''],
+    ['upper', '', 'strtoupper'],
     ['unshift', '', 'array_unshift'],
     ['writeln', 'function writeln(...$args){echo implode("", $args)."\n";}', ''],
     ['writelne', 'function writelne(...$args){fwrite(STDERR, implode("", $args)."\n")."\n";}', '']
@@ -91,7 +97,7 @@ flib{'py'} = [
     ['isarray', 'def isarray(a):return isinstance(a,list)', ''],
     ['join', 'def join(s,a):return s.join([str(x) for x in a])', ''],
     ['keys', 'def keys(a):return a.keys()', ''],
-    ['push', 'def push(a,x):a.append(x)', ''],
+    ['lower', 'def lower(a):return a.lower()', ''],
     ['match', 'def match(s,r):return re.search(r,s)', ''],
     ['pop', 'def pop(a):return a.pop()', ''],
     ['push', 'def push(a,x):a.append(x)', ''],
@@ -105,6 +111,7 @@ flib{'py'} = [
     ['ss', 'def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]', ''],
     ['subst', 'def subst(a,r,s):return re.sub(r,s,a)', ''],
     ['tojson', 'def tojson(v,f=0):return json.dumps(v,indent=(None if f==0 else f))', ''],
+    ['upper', 'def upper(a):return a.upper()', ''],
     ['unshift', 'def unshift(a,x):a.insert(0,x)', ''],
     ['writeln', 'def writeln(*args): print(*args, sep="")', ''],
     ['writelne', 'def writelne(*args): print(*args, sep="", file=sys.stderr)', '']

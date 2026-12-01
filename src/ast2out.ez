@@ -10,6 +10,7 @@ def specific = {
         'varx_start': '$',
         'hash_idx_quote': '{',
         'var_def': 'my',
+        'var_list': ['(', ')'],
         'fn_def': 'sub',
         'break': 'last',
         'cont': 'next',
@@ -20,6 +21,7 @@ def specific = {
         'concat_op': '+',
         'hash_arrow': ':',
         'var_def': 'let',
+        'var_list': ['[', ']'],
         'fn_def': 'function',
         'elsif': 'else if'
     },
@@ -27,6 +29,7 @@ def specific = {
         'lang': 'php',
         'var_start': '$',
         'hash_lit_quote': '[',
+        'var_list': ['list(', ')'],
         'fn_def': 'function',
         'elsif': 'elseif',
         'header': "<?php\nif(!defined('STDERR'))define('STDERR',fopen('php://stderr','wb'));\n"
@@ -38,6 +41,7 @@ def specific = {
         '||': ' or ',
         '!': ' not ',
         'hash_arrow': ':',
+        'var_list': ['', ''],
         'fn_def': 'def',
         'elsif': 'elif',
         'header': "import math;import os;import sys;import re;import json\n"
@@ -135,16 +139,26 @@ fn cond_to_str(st, depth) {
 }
 
 fn def_to_str(expr) {
-    def noinit = eq(expr[1][0], 'var');
+    def noinit = (len(expr) == 2);
     def kw = getwdef(spc, 'var_def', '');
     if (eq(kw, '')) {
         if (noinit)
             ret '';
     } else
         kw .= ' ';
-    if (noinit)
-        ret kw . var_to_str(expr[1]);
-    ret kw . asgn_to_str(expr[1]);
+    def init = noinit ? '' : expr_to_str(expr[2]);
+    if (!isarray(expr[1][0]))
+        kw .= var_to_str(expr[1]);
+    else {
+        def vars = [];
+        for (a : expr[1])
+            push(vars, var_to_str(a));
+        def vlist = spc{'var_list'};
+        kw .= vlist[0] . join(',', vars) . vlist[1];
+        if (eq(spc{'lang'}, 'pl'))
+            init = '@{' . init . '}';
+    }
+    ret kw . (noinit ? '' : '=' . init);
 }
 
 fn expr_to_str(expr) {
@@ -191,7 +205,7 @@ fn expr_to_str(expr) {
 fn fn_to_str(st, depth) {
     def args = [];
     for (a : st[2])
-        push(args, getwdef(spc, 'var_start', '') . a[1]);
+        push(args, var_to_str(a));
     def globals = calc_globals(st);
     if (len(globals) > 0 && match(spc{'lang'}, 'php|py'))
         unshift(st[3], ['global', globals]);
