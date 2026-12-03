@@ -232,12 +232,6 @@ fn for_head_to_str(v, expr) {
     ret 'for ' . v . ' in ' . expr;
 }
 
-fn getwdef(h, k, d) {
-    if (haskey(k, h))
-        ret h{k};
-    ret d;
-}
-
 fn globals_to_str(names) {
     def vs = getwdef(spc, 'var_start', '');
     ret 'global ' . vs . join(',' . vs, names);

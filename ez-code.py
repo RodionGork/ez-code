@@ -5,6 +5,7 @@ def atan2(a,b): return math.atan2(a,b)
 def callname(f,a):return eval(f)(*a)
 def delkey(a,k):del a[k]
 def eq(a,b):return str(a)==str(b)
+def getwdef(h,k,d):return h.get(k,d)
 def halt(c,m):print(m);sys.exit(c)
 def haskey(k,d):return k in d
 def isarray(a):return isinstance(a,list)
@@ -30,6 +31,7 @@ lb=[];
 push(lb,['callname', r'sub callname{(\&{$_[0]})->(@{$_[1]});}','']);
 push(lb,['delkey','sub delkey{delete($_[0]->{$_[1]});}','']);
 push(lb,['eq','sub streq{$_[0] eq $_[1];}','streq']);
+push(lb,['getwdef','sub getwdef {($_[0])->{$_[1]}//$_[2];}','']);
 push(lb,['halt','sub halt{say($_[1]);exit($_[0]);}','']);
 push(lb,['haskey','sub haskey{defined $_[1]->{$_[0]};}','']);
 push(lb,['isarray','sub isarray{ref($_[0]) eq "ARRAY";}','']);
@@ -61,6 +63,7 @@ push(lb,['callname','function callname(f,a){return eval(f)(...a);}','']);
 push(lb,['chr','','String.fromCharCode']);
 push(lb,['delkey','function delkey(a,k){delete a[k]}','']);
 push(lb,['eq','function eq(a,b){return a == b}','']);
+push(lb,['getwdef','function getwdef(h,k,d){return h[k]??d}','']);
 push(lb,['halt','function halt(c,m){throw new Error(m)}','']);
 push(lb,['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}','']);
 push(lb,['int','function int(x){return Math.trunc(x)}','']);
@@ -92,6 +95,7 @@ lb=[];
 push(lb,['callname','function callname($f,$a){return call_user_func($f,...$a);}','']);
 push(lb,['delkey','function delkey(&$a,$k){unset($a[$k]);}','']);
 push(lb,['eq','function eq($a,$b){return $a==$b;}','']);
+push(lb,['getwdef','function getwdef($h,$k,$d){return $h[$k]??$d;}','']);
 push(lb,['halt', r'function halt($c,$m){echo "$m\n";exit($c);}','']);
 push(lb,['haskey','','array_key_exists']);
 push(lb,['int','','intval']);
@@ -123,6 +127,7 @@ push(lb,['atan2','def atan2(a,b): return math.atan2(a,b)','']);
 push(lb,['callname','def callname(f,a):return eval(f)(*a)','']);
 push(lb,['delkey','def delkey(a,k):del a[k]','']);
 push(lb,['eq','def eq(a,b):return str(a)==str(b)','']);
+push(lb,['getwdef','def getwdef(h,k,d):return h.get(k,d)','']);
 push(lb,['halt','def halt(c,m):print(m);sys.exit(c)','']);
 push(lb,['haskey','def haskey(k,d):return k in d','']);
 push(lb,['isarray','def isarray(a):return isinstance(a,list)','']);
@@ -663,10 +668,6 @@ def for_head_to_str(v,expr):
   elif(eq(lang,'php')):
     return str(str(str(str('foreach(')+str(expr))+str(' as '))+str(v))+str(')');
   return str(str(str('for ')+str(v))+str(' in '))+str(expr);
-def getwdef(h,k,d):
-  if(haskey(k,h)):
-    return h[k];
-  return d;
 def globals_to_str(names):
   global spc;
   vs=getwdef(spc,'var_start','');

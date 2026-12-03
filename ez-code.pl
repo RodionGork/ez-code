@@ -4,6 +4,7 @@ use v5.16;use warnings;
 sub callname{(\&{$_[0]})->(@{$_[1]});}
 sub delkey{delete($_[0]->{$_[1]});}
 sub streq{$_[0] eq $_[1];}
+sub getwdef {($_[0])->{$_[1]}//$_[2];}
 sub halt{say($_[1]);exit($_[0]);}
 sub haskey{defined $_[1]->{$_[0]};}
 sub isarray{ref($_[0]) eq "ARRAY";}
@@ -29,6 +30,7 @@ my $lb=[];
 apush($lb,['callname','sub callname{(\&{$_[0]})->(@{$_[1]});}','']);
 apush($lb,['delkey','sub delkey{delete($_[0]->{$_[1]});}','']);
 apush($lb,['eq','sub streq{$_[0] eq $_[1];}','streq']);
+apush($lb,['getwdef','sub getwdef {($_[0])->{$_[1]}//$_[2];}','']);
 apush($lb,['halt','sub halt{say($_[1]);exit($_[0]);}','']);
 apush($lb,['haskey','sub haskey{defined $_[1]->{$_[0]};}','']);
 apush($lb,['isarray','sub isarray{ref($_[0]) eq "ARRAY";}','']);
@@ -60,6 +62,7 @@ apush($lb,['callname','function callname(f,a){return eval(f)(...a);}','']);
 apush($lb,['chr','','String.fromCharCode']);
 apush($lb,['delkey','function delkey(a,k){delete a[k]}','']);
 apush($lb,['eq','function eq(a,b){return a == b}','']);
+apush($lb,['getwdef','function getwdef(h,k,d){return h[k]??d}','']);
 apush($lb,['halt','function halt(c,m){throw new Error(m)}','']);
 apush($lb,['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}','']);
 apush($lb,['int','function int(x){return Math.trunc(x)}','']);
@@ -91,6 +94,7 @@ $lb=[];
 apush($lb,['callname','function callname($f,$a){return call_user_func($f,...$a);}','']);
 apush($lb,['delkey','function delkey(&$a,$k){unset($a[$k]);}','']);
 apush($lb,['eq','function eq($a,$b){return $a==$b;}','']);
+apush($lb,['getwdef','function getwdef($h,$k,$d){return $h[$k]??$d;}','']);
 apush($lb,['halt','function halt($c,$m){echo "$m\n";exit($c);}','']);
 apush($lb,['haskey','','array_key_exists']);
 apush($lb,['int','','intval']);
@@ -122,6 +126,7 @@ apush($lb,['atan2','def atan2(a,b): return math.atan2(a,b)','']);
 apush($lb,['callname','def callname(f,a):return eval(f)(*a)','']);
 apush($lb,['delkey','def delkey(a,k):del a[k]','']);
 apush($lb,['eq','def eq(a,b):return str(a)==str(b)','']);
+apush($lb,['getwdef','def getwdef(h,k,d):return h.get(k,d)','']);
 apush($lb,['halt','def halt(c,m):print(m);sys.exit(c)','']);
 apush($lb,['haskey','def haskey(k,d):return k in d','']);
 apush($lb,['isarray','def isarray(a):return isinstance(a,list)','']);
@@ -832,12 +837,6 @@ sub for_head_to_str{ my ($v,$expr)= @_;
     return 'foreach(' . $expr . ' as ' . $v . ')';
   }
   return 'for ' . $v . ' in ' . $expr;
-}
-sub getwdef{ my ($h,$k,$d)= @_;
-  if(haskey($k,$h)){
-    return $$h{$k};
-  }
-  return $d;
 }
 sub globals_to_str{ my ($names)= @_;
   my $vs=getwdef($spc,'var_start','');

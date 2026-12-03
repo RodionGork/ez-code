@@ -5,6 +5,7 @@ if(!defined('STDERR'))define('STDERR',fopen('php://stderr','wb'));
 function callname($f,$a){return call_user_func($f,...$a);}
 function delkey(&$a,$k){unset($a[$k]);}
 function eq($a,$b){return $a==$b;}
+function getwdef($h,$k,$d){return $h[$k]??$d;}
 function halt($c,$m){echo "$m\n";exit($c);}
 function isarray($a){$f="array_is_list";return is_array($a)&&(function_exists($f)?$f($a):array_key_exists(count($a)-1,$a));}
 function smatch($s,$r){return preg_match("/$r/",$s);}
@@ -20,6 +21,7 @@ $lb=[];
 array_push($lb,['callname','sub callname{(\&{$_[0]})->(@{$_[1]});}','']);
 array_push($lb,['delkey','sub delkey{delete($_[0]->{$_[1]});}','']);
 array_push($lb,['eq','sub streq{$_[0] eq $_[1];}','streq']);
+array_push($lb,['getwdef','sub getwdef {($_[0])->{$_[1]}//$_[2];}','']);
 array_push($lb,['halt','sub halt{say($_[1]);exit($_[0]);}','']);
 array_push($lb,['haskey','sub haskey{defined $_[1]->{$_[0]};}','']);
 array_push($lb,['isarray','sub isarray{ref($_[0]) eq "ARRAY";}','']);
@@ -51,6 +53,7 @@ array_push($lb,['callname','function callname(f,a){return eval(f)(...a);}','']);
 array_push($lb,['chr','','String.fromCharCode']);
 array_push($lb,['delkey','function delkey(a,k){delete a[k]}','']);
 array_push($lb,['eq','function eq(a,b){return a == b}','']);
+array_push($lb,['getwdef','function getwdef(h,k,d){return h[k]??d}','']);
 array_push($lb,['halt','function halt(c,m){throw new Error(m)}','']);
 array_push($lb,['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}','']);
 array_push($lb,['int','function int(x){return Math.trunc(x)}','']);
@@ -82,6 +85,7 @@ $lb=[];
 array_push($lb,['callname','function callname($f,$a){return call_user_func($f,...$a);}','']);
 array_push($lb,['delkey','function delkey(&$a,$k){unset($a[$k]);}','']);
 array_push($lb,['eq','function eq($a,$b){return $a==$b;}','']);
+array_push($lb,['getwdef','function getwdef($h,$k,$d){return $h[$k]??$d;}','']);
 array_push($lb,['halt','function halt($c,$m){echo "$m\n";exit($c);}','']);
 array_push($lb,['haskey','','array_key_exists']);
 array_push($lb,['int','','intval']);
@@ -113,6 +117,7 @@ array_push($lb,['atan2','def atan2(a,b): return math.atan2(a,b)','']);
 array_push($lb,['callname','def callname(f,a):return eval(f)(*a)','']);
 array_push($lb,['delkey','def delkey(a,k):del a[k]','']);
 array_push($lb,['eq','def eq(a,b):return str(a)==str(b)','']);
+array_push($lb,['getwdef','def getwdef(h,k,d):return h.get(k,d)','']);
 array_push($lb,['halt','def halt(c,m):print(m);sys.exit(c)','']);
 array_push($lb,['haskey','def haskey(k,d):return k in d','']);
 array_push($lb,['isarray','def isarray(a):return isinstance(a,list)','']);
@@ -835,12 +840,6 @@ function for_head_to_str($v,$expr){
     return 'foreach(' . $expr . ' as ' . $v . ')';
   }
   return 'for ' . $v . ' in ' . $expr;
-}
-function getwdef($h,$k,$d){
-  if(array_key_exists($k,$h)){
-    return $h[$k];
-  }
-  return $d;
 }
 function globals_to_str($names){
   global $spc;
