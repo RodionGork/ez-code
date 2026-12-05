@@ -4,7 +4,7 @@ function atan2(a,b){return Math.atan2(a,b)}
 function callname(f,a){return eval(f)(...a);}
 function delkey(a,k){delete a[k]}
 function eq(a,b){return a == b}
-function getwdef(h,k,d){return h[k]??d}
+function getwdef(h,k,d){let res=h[k];return typeof(res)!=="undefined"?res:d}
 function halt(c,m){throw new Error(m)}
 function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}
 function int(x){return Math.trunc(x)}
@@ -22,6 +22,7 @@ function slen(s){return s.length}
 function slice(a,s,e){return a.slice(s,e+1)}
 function sort(a){return [...a].sort()}
 function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}
+function spos(s,x){return a.indexOf(x)}
 function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}
 function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}
 function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}
@@ -53,6 +54,7 @@ push(lb,['slice', String.raw`sub slice{my @res = @{$_[0]}[$_[1] .. $_[2]];\@res;
 push(lb,['shift','sub ashift{shift @{$_[0]};}','ashift']);
 push(lb,['sort', String.raw`sub asort{my @res = sort @{$_[0]};\@res;}`,'asort']);
 push(lb,['split', String.raw`sub asplit{my @res = split($_[0],$_[1],($_[2]//0)); \@res;}`,'asplit']);
+push(lb,['spos','','index']);
 push(lb,['ss','','substr']);
 push(lb,['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}','']);
 push(lb,['tojson','sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}','']);
@@ -67,7 +69,7 @@ push(lb,['callname','function callname(f,a){return eval(f)(...a);}','']);
 push(lb,['chr','','String.fromCharCode']);
 push(lb,['delkey','function delkey(a,k){delete a[k]}','']);
 push(lb,['eq','function eq(a,b){return a == b}','']);
-push(lb,['getwdef','function getwdef(h,k,d){return h[k]??d}','']);
+push(lb,['getwdef','function getwdef(h,k,d){let res=h[k];return typeof(res)!=="undefined"?res:d}','']);
 push(lb,['halt','function halt(c,m){throw new Error(m)}','']);
 push(lb,['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}','']);
 push(lb,['int','function int(x){return Math.trunc(x)}','']);
@@ -88,6 +90,7 @@ push(lb,['slice','function slice(a,s,e){return a.slice(s,e+1)}','']);
 push(lb,['shift','function shift(a){return a.shift()}','']);
 push(lb,['sort','function sort(a){return [...a].sort()}','']);
 push(lb,['split','function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}','']);
+push(lb,['spos','function spos(s,x){return a.indexOf(x)}','']);
 push(lb,['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}','']);
 push(lb,['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}','']);
 push(lb,['tojson','function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}','']);
@@ -120,6 +123,7 @@ push(lb,['slice','','array_slice']);
 push(lb,['shift','','array_shift']);
 push(lb,['sort','function ipsort($a){$res=$a;sort($res);return $res;}','ipsort']);
 push(lb,['split','function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}','']);
+push(lb,['spos','function spos($s,$x){$r=strpos($s,$x);return $r!==false?$r:-1;}','']);
 push(lb,['ss','','substr']);
 push(lb,['subst','function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}','']);
 push(lb,['tojson','function tojson($v,$f=0){return json_encode($v, $f?JSON_PRETTY_PRINT:0);}','']);
@@ -151,6 +155,7 @@ push(lb,['slice','def slice(a,s,e):return a[s:e+1]','']);
 push(lb,['shift','def shift(a):return a.pop(0)','']);
 push(lb,['sort','','sorted']);
 push(lb,['split','def split(r,a,lim=1):return list(a) if r=="" else re.split(r,a,lim-1)','']);
+push(lb,['spos','def spos(s,x):return s.find(x)','']);
 push(lb,['ss','def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]','']);
 push(lb,['subst','def subst(a,r,s):return re.sub(r,s,a)','']);
 push(lb,['tojson','def tojson(v,f=0):return json.dumps(v,indent=(None if f==0 else f))','']);

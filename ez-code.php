@@ -13,6 +13,7 @@ function rnd(){return rand()/getrandmax();}
 function scmp($a,$b){return ($a>$b)-($a<$b);}
 function ipsort($a){$res=$a;sort($res);return $res;}
 function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}
+function spos($s,$x){$r=strpos($s,$x);return $r!==false?$r:-1;}
 function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}
 function tojson($v,$f=0){return json_encode($v, $f?JSON_PRETTY_PRINT:0);}
 function writeln(...$args){echo implode("", $args)."\n";}
@@ -41,6 +42,7 @@ array_push($lb,['slice','sub slice{my @res = @{$_[0]}[$_[1] .. $_[2]];\@res;}','
 array_push($lb,['shift','sub ashift{shift @{$_[0]};}','ashift']);
 array_push($lb,['sort','sub asort{my @res = sort @{$_[0]};\@res;}','asort']);
 array_push($lb,['split','sub asplit{my @res = split($_[0],$_[1],($_[2]//0)); \@res;}','asplit']);
+array_push($lb,['spos','','index']);
 array_push($lb,['ss','','substr']);
 array_push($lb,['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}','']);
 array_push($lb,['tojson','sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}','']);
@@ -55,7 +57,7 @@ array_push($lb,['callname','function callname(f,a){return eval(f)(...a);}','']);
 array_push($lb,['chr','','String.fromCharCode']);
 array_push($lb,['delkey','function delkey(a,k){delete a[k]}','']);
 array_push($lb,['eq','function eq(a,b){return a == b}','']);
-array_push($lb,['getwdef','function getwdef(h,k,d){return h[k]??d}','']);
+array_push($lb,['getwdef','function getwdef(h,k,d){let res=h[k];return typeof(res)!=="undefined"?res:d}','']);
 array_push($lb,['halt','function halt(c,m){throw new Error(m)}','']);
 array_push($lb,['haskey','function haskey(k,o){return typeof(Object.hasOwn)=="function"?Object.hasOwn(o,k):k in o}','']);
 array_push($lb,['int','function int(x){return Math.trunc(x)}','']);
@@ -76,6 +78,7 @@ array_push($lb,['slice','function slice(a,s,e){return a.slice(s,e+1)}','']);
 array_push($lb,['shift','function shift(a){return a.shift()}','']);
 array_push($lb,['sort','function sort(a){return [...a].sort()}','']);
 array_push($lb,['split','function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}','']);
+array_push($lb,['spos','function spos(s,x){return a.indexOf(x)}','']);
 array_push($lb,['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}','']);
 array_push($lb,['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}','']);
 array_push($lb,['tojson','function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}','']);
@@ -108,6 +111,7 @@ array_push($lb,['slice','','array_slice']);
 array_push($lb,['shift','','array_shift']);
 array_push($lb,['sort','function ipsort($a){$res=$a;sort($res);return $res;}','ipsort']);
 array_push($lb,['split','function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}','']);
+array_push($lb,['spos','function spos($s,$x){$r=strpos($s,$x);return $r!==false?$r:-1;}','']);
 array_push($lb,['ss','','substr']);
 array_push($lb,['subst','function subst($a,$r,$s){return preg_replace("/$r/",$s,$a);}','']);
 array_push($lb,['tojson','function tojson($v,$f=0){return json_encode($v, $f?JSON_PRETTY_PRINT:0);}','']);
@@ -139,6 +143,7 @@ array_push($lb,['slice','def slice(a,s,e):return a[s:e+1]','']);
 array_push($lb,['shift','def shift(a):return a.pop(0)','']);
 array_push($lb,['sort','','sorted']);
 array_push($lb,['split','def split(r,a,lim=1):return list(a) if r=="" else re.split(r,a,lim-1)','']);
+array_push($lb,['spos','def spos(s,x):return s.find(x)','']);
 array_push($lb,['ss','def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]','']);
 array_push($lb,['subst','def subst(a,r,s):return re.sub(r,s,a)','']);
 array_push($lb,['tojson','def tojson(v,f=0):return json.dumps(v,indent=(None if f==0 else f))','']);

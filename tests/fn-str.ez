@@ -3,6 +3,7 @@ writeln(eq('bla', a) ? 'yes' : 'no', slen(a));
 writeln(match(a, 'l') ? 'ok' : 'no');
 writeln(subst(a, '[la]', 'x'));
 writeln(subst(a, 'x', 'y'));
+writeln(spos(a, 'l'), spos(a, 'b'), spos(a, 'r'));
 writeln(chr(70), ' ', ord("M"));
 writeln(scmp('baa','ba'),scmp('aba','baa'));
 writeln(ss("firtree", 3));
