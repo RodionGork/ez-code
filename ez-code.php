@@ -9,6 +9,7 @@ function getwdef($h,$k,$d){return $h[$k]??$d;}
 function halt($c,$m){echo "$m\n";exit($c);}
 function isarray($a){$f="array_is_list";return is_array($a)&&(function_exists($f)?$f($a):array_key_exists(count($a)-1,$a));}
 function smatch($s,$r){return preg_match("/$r/",$s);}
+function rnd(){return rand()/getrandmax();}
 function scmp($a,$b){return ($a>$b)-($a<$b);}
 function ipsort($a){$res=$a;sort($res);return $res;}
 function split($sep,$a,$lim=0){return preg_split("/$sep/",$a,$lim,PREG_SPLIT_NO_EMPTY);}
@@ -33,6 +34,7 @@ array_push($lb,['match','sub match{$_[0] =~ qr/$_[1]/;}','']);
 array_push($lb,['pop','sub apop{pop @{$_[0]};}','apop']);
 array_push($lb,['push','sub apush{push @{$_[0]}, $_[1];}','apush']);
 array_push($lb,['readln','sub readln{print $_[0]if@_;<>;}','']);
+array_push($lb,['rnd','','rand']);
 array_push($lb,['scmp','sub scmp{$_[0] cmp $_[1];}','']);
 array_push($lb,['slen','','length']);
 array_push($lb,['slice','sub slice{my @res = @{$_[0]}[$_[1] .. $_[2]];\@res;}','']);
@@ -67,6 +69,7 @@ array_push($lb,['ord','function ord(s){return s.charCodeAt(0)}','']);
 array_push($lb,['pop','function pop(a){return a.pop()}','']);
 array_push($lb,['push','function push(a,x){a.push(x)}','']);
 array_push($lb,['readln','','prompt']);
+array_push($lb,['rnd','','Math.random']);
 array_push($lb,['scmp','function scmp(a,b){return a.localeCompare(b)}','']);
 array_push($lb,['slen','function slen(s){return s.length}','']);
 array_push($lb,['slice','function slice(a,s,e){return a.slice(s,e+1)}','']);
@@ -98,6 +101,7 @@ array_push($lb,['match','function smatch($s,$r){return preg_match("/$r/",$s);}',
 array_push($lb,['pop','','array_pop']);
 array_push($lb,['push','','array_push']);
 array_push($lb,['readln','','readline']);
+array_push($lb,['rnd','function rnd(){return rand()/getrandmax();}','']);
 array_push($lb,['scmp','function scmp($a,$b){return ($a>$b)-($a<$b);}','']);
 array_push($lb,['slen','','strlen']);
 array_push($lb,['slice','','array_slice']);
@@ -128,6 +132,7 @@ array_push($lb,['match','def match(s,r):return re.search(r,s)','']);
 array_push($lb,['pop','def pop(a):return a.pop()','']);
 array_push($lb,['push','def push(a,x):a.append(x)','']);
 array_push($lb,['readln','','input']);
+array_push($lb,['rnd','def rnd():import random;return random.random()','']);
 array_push($lb,['scmp','def scmp(a,b):return (a>b)-(a<b)','']);
 array_push($lb,['slen','','len']);
 array_push($lb,['slice','def slice(a,s,e):return a[s:e+1]','']);
