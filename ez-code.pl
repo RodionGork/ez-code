@@ -12,6 +12,7 @@ sub ajoin{join $_[0], @{$_[1]}}
 sub hkeys{my @res = keys(%{$_[0]}); \@res;}
 sub len{scalar @{$_[0]};}
 sub match{$_[0] =~ qr/$_[1]/;}
+sub matchcap{my @r = $_[0] =~ qr/$_[1]/;@r?\@r:0;}
 sub apop{pop @{$_[0]};}
 sub apush{push @{$_[0]}, $_[1];}
 sub readln{print $_[0]if@_;<>;}
@@ -39,6 +40,7 @@ apush($lb,['keys','sub hkeys{my @res = keys(%{$_[0]}); \@res;}','hkeys']);
 apush($lb,['len','sub len{scalar @{$_[0]};}','']);
 apush($lb,['lower','','lc']);
 apush($lb,['match','sub match{$_[0] =~ qr/$_[1]/;}','']);
+apush($lb,['matchcap','sub matchcap{my @r = $_[0] =~ qr/$_[1]/;@r?\@r:0;}','']);
 apush($lb,['pop','sub apop{pop @{$_[0]};}','apop']);
 apush($lb,['push','sub apush{push @{$_[0]}, $_[1];}','apush']);
 apush($lb,['readln','sub readln{print $_[0]if@_;<>;}','']);
@@ -74,6 +76,7 @@ apush($lb,['keys','','Object.keys']);
 apush($lb,['len','function len(a){return a.length}','']);
 apush($lb,['lower','function lower(a){return a.toLowerCase()}','']);
 apush($lb,['match','function match(s,r){return s.match(new RegExp(r))!==null}','']);
+apush($lb,['matchcap','function matchcap(s,r){let x = s.match(new RegExp(r));return x!==null?x.slice(1):false}','']);
 apush($lb,['ord','function ord(s){return s.charCodeAt(0)}','']);
 apush($lb,['pop','function pop(a){return a.pop()}','']);
 apush($lb,['push','function push(a,x){a.push(x)}','']);
@@ -108,6 +111,7 @@ apush($lb,['keys','','array_keys']);
 apush($lb,['len','','count']);
 apush($lb,['lower','','strtolower']);
 apush($lb,['match','function smatch($s,$r){return preg_match("/$r/",$s);}','smatch']);
+apush($lb,['matchcap','function matchcap($s,$r){$m=[];return preg_match("/$r/", $s, $m)?array_slice($m,1):false;}','']);
 apush($lb,['pop','','array_pop']);
 apush($lb,['push','','array_push']);
 apush($lb,['readln','','readline']);
@@ -139,7 +143,8 @@ apush($lb,['isarray','def isarray(a):return isinstance(a,list)','']);
 apush($lb,['join','def join(s,a):return s.join([str(x) for x in a])','']);
 apush($lb,['keys','def keys(a):return a.keys()','']);
 apush($lb,['lower','def lower(a):return a.lower()','']);
-apush($lb,['match','def match(s,r):return re.search(r,s)','']);
+apush($lb,['match','def match(s,r):return re.search(r,s) is not None','']);
+apush($lb,['matchcap','def matchcap(s,r):m=re.search(r,s); return list(m.groups()) if m is not None else False','']);
 apush($lb,['pop','def pop(a):return a.pop()','']);
 apush($lb,['push','def push(a,x):a.append(x)','']);
 apush($lb,['readln','','input']);

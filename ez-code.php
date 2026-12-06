@@ -9,6 +9,7 @@ function getwdef($h,$k,$d){return $h[$k]??$d;}
 function halt($c,$m){echo "$m\n";exit($c);}
 function isarray($a){$f="array_is_list";return is_array($a)&&(function_exists($f)?$f($a):array_key_exists(count($a)-1,$a));}
 function smatch($s,$r){return preg_match("/$r/",$s);}
+function matchcap($s,$r){$m=[];return preg_match("/$r/", $s, $m)?array_slice($m,1):false;}
 function rnd(){return rand()/getrandmax();}
 function scmp($a,$b){return ($a>$b)-($a<$b);}
 function ipsort($a){$res=$a;sort($res);return $res;}
@@ -32,6 +33,7 @@ array_push($lb,['keys','sub hkeys{my @res = keys(%{$_[0]}); \@res;}','hkeys']);
 array_push($lb,['len','sub len{scalar @{$_[0]};}','']);
 array_push($lb,['lower','','lc']);
 array_push($lb,['match','sub match{$_[0] =~ qr/$_[1]/;}','']);
+array_push($lb,['matchcap','sub matchcap{my @r = $_[0] =~ qr/$_[1]/;@r?\@r:0;}','']);
 array_push($lb,['pop','sub apop{pop @{$_[0]};}','apop']);
 array_push($lb,['push','sub apush{push @{$_[0]}, $_[1];}','apush']);
 array_push($lb,['readln','sub readln{print $_[0]if@_;<>;}','']);
@@ -67,6 +69,7 @@ array_push($lb,['keys','','Object.keys']);
 array_push($lb,['len','function len(a){return a.length}','']);
 array_push($lb,['lower','function lower(a){return a.toLowerCase()}','']);
 array_push($lb,['match','function match(s,r){return s.match(new RegExp(r))!==null}','']);
+array_push($lb,['matchcap','function matchcap(s,r){let x = s.match(new RegExp(r));return x!==null?x.slice(1):false}','']);
 array_push($lb,['ord','function ord(s){return s.charCodeAt(0)}','']);
 array_push($lb,['pop','function pop(a){return a.pop()}','']);
 array_push($lb,['push','function push(a,x){a.push(x)}','']);
@@ -101,6 +104,7 @@ array_push($lb,['keys','','array_keys']);
 array_push($lb,['len','','count']);
 array_push($lb,['lower','','strtolower']);
 array_push($lb,['match','function smatch($s,$r){return preg_match("/$r/",$s);}','smatch']);
+array_push($lb,['matchcap','function matchcap($s,$r){$m=[];return preg_match("/$r/", $s, $m)?array_slice($m,1):false;}','']);
 array_push($lb,['pop','','array_pop']);
 array_push($lb,['push','','array_push']);
 array_push($lb,['readln','','readline']);
@@ -132,7 +136,8 @@ array_push($lb,['isarray','def isarray(a):return isinstance(a,list)','']);
 array_push($lb,['join','def join(s,a):return s.join([str(x) for x in a])','']);
 array_push($lb,['keys','def keys(a):return a.keys()','']);
 array_push($lb,['lower','def lower(a):return a.lower()','']);
-array_push($lb,['match','def match(s,r):return re.search(r,s)','']);
+array_push($lb,['match','def match(s,r):return re.search(r,s) is not None','']);
+array_push($lb,['matchcap','def matchcap(s,r):m=re.search(r,s); return list(m.groups()) if m is not None else False','']);
 array_push($lb,['pop','def pop(a):return a.pop()','']);
 array_push($lb,['push','def push(a,x):a.append(x)','']);
 array_push($lb,['readln','','input']);

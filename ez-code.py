@@ -12,7 +12,8 @@ def isarray(a):return isinstance(a,list)
 def join(s,a):return s.join([str(x) for x in a])
 def keys(a):return a.keys()
 def lower(a):return a.lower()
-def match(s,r):return re.search(r,s)
+def match(s,r):return re.search(r,s) is not None
+def matchcap(s,r):m=re.search(r,s); return list(m.groups()) if m is not None else False
 def pop(a):return a.pop()
 def push(a,x):a.append(x)
 def rnd():import random;return random.random()
@@ -42,6 +43,7 @@ push(lb,['keys', r'sub hkeys{my @res = keys(%{$_[0]}); \@res;}','hkeys']);
 push(lb,['len','sub len{scalar @{$_[0]};}','']);
 push(lb,['lower','','lc']);
 push(lb,['match','sub match{$_[0] =~ qr/$_[1]/;}','']);
+push(lb,['matchcap', r'sub matchcap{my @r = $_[0] =~ qr/$_[1]/;@r?\@r:0;}','']);
 push(lb,['pop','sub apop{pop @{$_[0]};}','apop']);
 push(lb,['push','sub apush{push @{$_[0]}, $_[1];}','apush']);
 push(lb,['readln','sub readln{print $_[0]if@_;<>;}','']);
@@ -77,6 +79,7 @@ push(lb,['keys','','Object.keys']);
 push(lb,['len','function len(a){return a.length}','']);
 push(lb,['lower','function lower(a){return a.toLowerCase()}','']);
 push(lb,['match','function match(s,r){return s.match(new RegExp(r))!==null}','']);
+push(lb,['matchcap','function matchcap(s,r){let x = s.match(new RegExp(r));return x!==null?x.slice(1):false}','']);
 push(lb,['ord','function ord(s){return s.charCodeAt(0)}','']);
 push(lb,['pop','function pop(a){return a.pop()}','']);
 push(lb,['push','function push(a,x){a.push(x)}','']);
@@ -111,6 +114,7 @@ push(lb,['keys','','array_keys']);
 push(lb,['len','','count']);
 push(lb,['lower','','strtolower']);
 push(lb,['match','function smatch($s,$r){return preg_match("/$r/",$s);}','smatch']);
+push(lb,['matchcap','function matchcap($s,$r){$m=[];return preg_match("/$r/", $s, $m)?array_slice($m,1):false;}','']);
 push(lb,['pop','','array_pop']);
 push(lb,['push','','array_push']);
 push(lb,['readln','','readline']);
@@ -142,7 +146,8 @@ push(lb,['isarray','def isarray(a):return isinstance(a,list)','']);
 push(lb,['join','def join(s,a):return s.join([str(x) for x in a])','']);
 push(lb,['keys','def keys(a):return a.keys()','']);
 push(lb,['lower','def lower(a):return a.lower()','']);
-push(lb,['match','def match(s,r):return re.search(r,s)','']);
+push(lb,['match','def match(s,r):return re.search(r,s) is not None','']);
+push(lb,['matchcap','def matchcap(s,r):m=re.search(r,s); return list(m.groups()) if m is not None else False','']);
 push(lb,['pop','def pop(a):return a.pop()','']);
 push(lb,['push','def push(a,x):a.append(x)','']);
 push(lb,['readln','','input']);

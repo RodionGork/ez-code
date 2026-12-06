@@ -1,0 +1,4 @@
+def s = 'def x=5;';
+writeln(!matchcap(s, '(l)') ? 'good' : 'bad');
+def m = matchcap(s, '(\w+)\=(\d+)');
+writeln(len(m), ':', m[0], ':', m[1]);
