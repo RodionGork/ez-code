@@ -11,3 +11,4 @@ writeln(ss("blahamuha", 2, 5));
 writeln(ss("abrakadabra", 2, -2));
 writeln(ss("fircone", -4));
 writeln(lower("ClickHouse"), upper("StillMouse"));
+writeln(slen(trim("  nospace\n")));

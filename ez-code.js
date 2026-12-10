@@ -27,6 +27,7 @@ function spos(s,x){return a.indexOf(x)}
 function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}
 function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}
 function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}
+function trim(s){return s.trim()}
 function unshift(a,e){a.unshift(e)}
 function upper(a){return a.toUpperCase()}
 function writeln(..._){console.log(_.join(""))}
@@ -60,6 +61,7 @@ push(lb,['spos','','index']);
 push(lb,['ss','','substr']);
 push(lb,['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}','']);
 push(lb,['tojson','sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}','']);
+push(lb,['trim', String.raw`sub trim{$_[0] =~ s/^\s+|\s+$//rg;}`,'']);
 push(lb,['unshift','sub aunshift{unshift @{$_[0]}, $_[1];}','aunshift']);
 push(lb,['upper','','uc']);
 push(lb,['writeln','sub writeln{say(@_);}','']);
@@ -97,6 +99,7 @@ push(lb,['spos','function spos(s,x){return a.indexOf(x)}','']);
 push(lb,['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}','']);
 push(lb,['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}','']);
 push(lb,['tojson','function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}','']);
+push(lb,['trim','function trim(s){return s.trim()}','']);
 push(lb,['unshift','function unshift(a,e){a.unshift(e)}','']);
 push(lb,['upper','function upper(a){return a.toUpperCase()}','']);
 push(lb,['writeln','function writeln(..._){console.log(_.join(""))}','']);
@@ -164,6 +167,7 @@ push(lb,['spos','def spos(s,x):return s.find(x)','']);
 push(lb,['ss','def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]','']);
 push(lb,['subst','def subst(a,r,s):return re.sub(r,s,a)','']);
 push(lb,['tojson','def tojson(v,f=0):return json.dumps(v,indent=(None if f==0 else f))','']);
+push(lb,['trim','def trim(s): return s.strip()','']);
 push(lb,['upper','def upper(a):return a.upper()','']);
 push(lb,['unshift','def unshift(a,x):a.insert(0,x)','']);
 push(lb,['writeln','def writeln(*args): print(*args, sep="")','']);

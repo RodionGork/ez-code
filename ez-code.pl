@@ -23,6 +23,7 @@ sub asort{my @res = sort @{$_[0]};\@res;}
 sub asplit{my @res = split($_[0],$_[1],($_[2]//0)); \@res;}
 sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}
 sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}
+sub trim{$_[0] =~ s/^\s+|\s+$//rg;}
 sub aunshift{unshift @{$_[0]}, $_[1];}
 sub writeln{say(@_);}
 sub writelne{say(STDERR @_);}
@@ -55,6 +56,7 @@ apush($lb,['spos','','index']);
 apush($lb,['ss','','substr']);
 apush($lb,['subst','sub subst{$_[0] =~ s/$_[1]/$_[2]/rg;}','']);
 apush($lb,['tojson','sub tojson{require JSON::PP;my $j=JSON::PP->new->utf8;$j=$j->pretty->indent_length($_[1]) if @_>1&&$_[1];$j->encode($_[0]);}','']);
+apush($lb,['trim','sub trim{$_[0] =~ s/^\s+|\s+$//rg;}','']);
 apush($lb,['unshift','sub aunshift{unshift @{$_[0]}, $_[1];}','aunshift']);
 apush($lb,['upper','','uc']);
 apush($lb,['writeln','sub writeln{say(@_);}','']);
@@ -92,6 +94,7 @@ apush($lb,['spos','function spos(s,x){return a.indexOf(x)}','']);
 apush($lb,['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}','']);
 apush($lb,['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}','']);
 apush($lb,['tojson','function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}','']);
+apush($lb,['trim','function trim(s){return s.trim()}','']);
 apush($lb,['unshift','function unshift(a,e){a.unshift(e)}','']);
 apush($lb,['upper','function upper(a){return a.toUpperCase()}','']);
 apush($lb,['writeln','function writeln(..._){console.log(_.join(""))}','']);
@@ -159,6 +162,7 @@ apush($lb,['spos','def spos(s,x):return s.find(x)','']);
 apush($lb,['ss','def ss(s,p,l=0):l=l if l!=0 else len(s)-p;p=p if p>=0 else p+len(s);t=len(s)+l if l<0 else p+l;return s[p:t]','']);
 apush($lb,['subst','def subst(a,r,s):return re.sub(r,s,a)','']);
 apush($lb,['tojson','def tojson(v,f=0):return json.dumps(v,indent=(None if f==0 else f))','']);
+apush($lb,['trim','def trim(s): return s.strip()','']);
 apush($lb,['upper','def upper(a):return a.upper()','']);
 apush($lb,['unshift','def unshift(a,x):a.insert(0,x)','']);
 apush($lb,['writeln','def writeln(*args): print(*args, sep="")','']);
