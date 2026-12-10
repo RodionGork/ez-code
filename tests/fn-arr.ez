@@ -13,3 +13,4 @@ unshift(y, pop(y));
 writeln(join('', y));
 writeln(join('-', split('\s', 'mama myla ramu')));
 writeln(join(':', split('\s', 'masha yela kashu', 2)));
+writeln(len(split(' ', 'blaha')), len(split(' ', 'blaha', 2)));
