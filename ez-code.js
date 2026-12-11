@@ -12,8 +12,8 @@ function isarray(a){return Array.isArray(a)}
 function join(sep,a){return a.join(sep)}
 function len(a){return a.length}
 function lower(a){return a.toLowerCase()}
-function match(s,r){return s.match(new RegExp(r))!==null}
-function matchcap(s,r){let x = s.match(new RegExp(r));return x!==null?x.slice(1):false}
+function match(s,r){let f=r.match(/\(\?([iusm])+\)/);if(f){r=r.replace(f[0],"");f=f[1]}else{f=""}return s.match(new RegExp(r,f))!==null}
+function matchcap(s,r){let f=r.match(/\(\?([iusm])+\)/);if(f){r=r.replace(f[0],"");f=f[1]}else{f=""}let x = s.match(new RegExp(r,f));return x!==null?x.slice(1):false}
 function ord(s){return s.charCodeAt(0)}
 function pop(a){return a.pop()}
 function push(a,x){a.push(x)}
@@ -82,8 +82,8 @@ push(lb,['join','function join(sep,a){return a.join(sep)}','']);
 push(lb,['keys','','Object.keys']);
 push(lb,['len','function len(a){return a.length}','']);
 push(lb,['lower','function lower(a){return a.toLowerCase()}','']);
-push(lb,['match','function match(s,r){return s.match(new RegExp(r))!==null}','']);
-push(lb,['matchcap','function matchcap(s,r){let x = s.match(new RegExp(r));return x!==null?x.slice(1):false}','']);
+push(lb,['match', String.raw`function match(s,r){let f=r.match(/\(\?([iusm])+\)/);if(f){r=r.replace(f[0],"");f=f[1]}else{f=""}return s.match(new RegExp(r,f))!==null}`,'']);
+push(lb,['matchcap', String.raw`function matchcap(s,r){let f=r.match(/\(\?([iusm])+\)/);if(f){r=r.replace(f[0],"");f=f[1]}else{f=""}let x = s.match(new RegExp(r,f));return x!==null?x.slice(1):false}`,'']);
 push(lb,['ord','function ord(s){return s.charCodeAt(0)}','']);
 push(lb,['pop','function pop(a){return a.pop()}','']);
 push(lb,['push','function push(a,x){a.push(x)}','']);
