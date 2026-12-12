@@ -82,7 +82,7 @@ array_push($lb,['slice','function slice(a,s,e){return a.slice(s,e+1)}','']);
 array_push($lb,['shift','function shift(a){return a.shift()}','']);
 array_push($lb,['sort','function sort(a){return [...a].sort()}','']);
 array_push($lb,['split','function split(sep,a,lim){if(arguments.length<3)return a.split(new RegExp(sep));let r=[];while(--lim){let m=a.match(sep);if(m===null)break;r.push(a.slice(0,m.index));a=a.slice(m.index+m[0].length)}r.push(a);return r}','']);
-array_push($lb,['spos','function spos(s,x){return a.indexOf(x)}','']);
+array_push($lb,['spos','function spos(s,x){return s.indexOf(x)}','']);
 array_push($lb,['ss','function ss(s,p,l){if(typeof(l)=="undefined")l=s.length-p;if(p<0)p+=s.length;let t=(l<0)?s.length+l:p+l;return s.substring(p,t)}','']);
 array_push($lb,['subst','function subst(a,p,s){return a.replace(new RegExp(p,"g"),s)}','']);
 array_push($lb,['tojson','function tojson(v,f){return JSON.stringify(v,null,typeof(f)!="undefined"&&f>0?f:null)}','']);
